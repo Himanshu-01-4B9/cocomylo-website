@@ -1,0 +1,2718 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CocoMylo (@cocomylo) — Human-grade · Vet-backed · Pet-approved</title>
+  <meta name="description" content="Clean food for the ones who love you most. Born from our journey, crafted for a healthier life of canines & felines." />
+
+  <!-- Google Fonts: Fraunces (Editorial Serif) & Plus Jakarta Sans (Clean UI Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: {
+              50: '#FDFBF8',
+              100: '#FAF7F2',
+              200: '#F3EDE4',
+              300: '#E8DFD1',
+            },
+            ink: {
+              700: '#3F3F46',
+              800: '#27272A',
+              900: '#18181B',
+              950: '#09090B',
+            },
+            terracotta: {
+              50: '#FDF4EE',
+              100: '#FAE6D8',
+              500: '#C86D3B',
+              600: '#A95528',
+            },
+            hairline: '#E6DDD0',
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          boxShadow: {
+            'editorial': '0 12px 36px -12px rgba(24, 24, 27, 0.07)',
+            'elevated': '0 24px 54px -14px rgba(24, 24, 27, 0.13)',
+            'pill': '0 8px 22px -6px rgba(24, 24, 27, 0.22)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-parchment: #FAF7F2;
+      --card-sand: #F3EDE4;
+      --border-hairline: #E6DDD0;
+      --accent-terracotta: #C86D3B;
+      --ink-primary: #18181B;
+    }
+
+    body {
+      background-color: var(--bg-parchment);
+      color: var(--ink-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-editorial {
+      font-family: 'Fraunces', Georgia, serif;
+      letter-spacing: -0.025em;
+    }
+
+    /* 3D Perspective Card Tilt + Subtle Specular Sheen */
+    .tilt-scene {
+      perspective: 1200px;
+    }
+    .tilt-surface {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      will-change: transform;
+    }
+    .tilt-surface::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(
+        circle at var(--sheen-x, 50%) var(--sheen-y, 50%),
+        rgba(255, 255, 255, 0.28),
+        transparent 62%
+      );
+    }
+    .tilt-surface:hover::after {
+      opacity: 1;
+    }
+    .tilt-surface:hover {
+      box-shadow: 0 26px 56px -14px rgba(24, 24, 27, 0.14);
+    }
+
+    /* Smooth View Transition */
+    .view-enter {
+      animation: viewSlideFade 0.36s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes viewSlideFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Subtle Scroll Reveal */
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .scroll-reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #FAF7F2; }
+    ::-webkit-scrollbar-thumb { background: #D7CBB9; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #B8A992; }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracotta-500 selection:text-white">
+
+  <!-- Hidden Multi-File & Folder Inputs for Real Local Brand Media -->
+  <input type="file" id="real-files-picker" multiple accept="image/*,video/mp4,video/webm,video/quicktime" class="hidden" onchange="handleSelectedRealFiles(event)" />
+  <input type="file" id="real-folder-picker" webkitdirectory directory multiple class="hidden" onchange="handleSelectedRealFiles(event)" />
+
+  <!-- Full-Window Drag-and-Drop Overlay -->
+  <div id="dropzone-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink-950/75 backdrop-blur-sm p-6 pointer-events-none">
+    <div class="max-w-lg w-full rounded-3xl bg-parchment-50 border-2 border-dashed border-terracotta-500 p-10 text-center shadow-2xl">
+      <div class="w-14 h-14 rounded-2xl bg-terracotta-100 text-terracotta-600 flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="folder-down" class="w-7 h-7"></i>
+      </div>
+      <h3 class="font-editorial text-2xl font-bold text-ink-900">Drop your CocoMylo files anywhere</h3>
+      <p class="text-sm text-stone-600 mt-2">
+        Drop <code class="font-semibold text-ink-900">hsjmza.jpg</code>, <code class="font-semibold text-ink-900">snapgram.io_*.jpg</code>, and <code class="font-semibold text-ink-900">snapgram.io_*.mp4</code> to load them across the site.
+      </p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- STICKY TOP GLASS HEADER                                               -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-parchment-100/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+
+      <!-- Left: Minimal Editorial Brand Mark + CocoMylo Wordmark -->
+      <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="w-9 h-9 rounded-xl bg-ink-900 text-parchment-100 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <i data-lucide="paw-print" class="w-4 h-4"></i>
+        </span>
+        <span class="font-editorial text-2xl font-bold tracking-tight text-ink-900">CocoMylo</span>
+      </a>
+
+      <!-- Right: Navigation Links + Order on WhatsApp Pill CTA -->
+      <div class="flex items-center gap-2 sm:gap-5">
+        <nav aria-label="Main Navigation" class="hidden md:flex items-center gap-1">
+          <button type="button" onclick="navigateTo('home')" data-nav="home" class="nav-link px-3.5 py-2 rounded-full text-sm font-semibold transition-colors">
+            Home
+          </button>
+          <button type="button" onclick="navigateTo('products')" data-nav="products" class="nav-link px-3.5 py-2 rounded-full text-sm font-semibold transition-colors">
+            Products
+          </button>
+          <button type="button" onclick="navigateTo('reviews')" data-nav="reviews" class="nav-link px-3.5 py-2 rounded-full text-sm font-semibold transition-colors">
+            Reviews
+          </button>
+          <button type="button" onclick="navigateTo('helpdesk')" data-nav="helpdesk" class="nav-link px-3.5 py-2 rounded-full text-sm font-semibold transition-colors">
+            Help Desk
+          </button>
+          <button type="button" onclick="navigateTo('admin')" data-nav="admin" class="nav-link px-3.5 py-2 rounded-full text-sm font-semibold transition-colors inline-flex items-center gap-1.5">
+            <i data-lucide="lock" id="nav-admin-lock" class="w-3.5 h-3.5 text-terracotta-500"></i>
+            <span>Admin</span>
+          </button>
+        </nav>
+
+        <a id="header-wa-cta" href="#" target="_blank" rel="noopener noreferrer"
+           class="hidden sm:inline-flex items-center gap-2 bg-ink-900 hover:bg-ink-800 text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-pill transition-all hover:-translate-y-0.5">
+          <span>Order on WhatsApp</span>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button type="button" onclick="toggleMobileDrawer()" aria-label="Open menu"
+                class="md:hidden p-2.5 rounded-full bg-white border border-hairline text-ink-900">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="hidden md:hidden bg-parchment-50 border-b border-hairline px-4 pt-3 pb-5 space-y-1.5 shadow-lg">
+      <button type="button" onclick="navigateTo('home'); toggleMobileDrawer();" data-nav-m="home" class="w-full text-left px-4 py-3 rounded-2xl text-sm font-semibold">Home</button>
+      <button type="button" onclick="navigateTo('products'); toggleMobileDrawer();" data-nav-m="products" class="w-full text-left px-4 py-3 rounded-2xl text-sm font-semibold">Products</button>
+      <button type="button" onclick="navigateTo('reviews'); toggleMobileDrawer();" data-nav-m="reviews" class="w-full text-left px-4 py-3 rounded-2xl text-sm font-semibold">Reviews</button>
+      <button type="button" onclick="navigateTo('helpdesk'); toggleMobileDrawer();" data-nav-m="helpdesk" class="w-full text-left px-4 py-3 rounded-2xl text-sm font-semibold">Help Desk</button>
+      <button type="button" onclick="navigateTo('admin'); toggleMobileDrawer();" data-nav-m="admin" class="w-full text-left px-4 py-3 rounded-2xl text-sm font-semibold flex items-center justify-between">
+        <span>Admin Panel</span>
+        <i data-lucide="lock" class="w-3.5 h-3.5 text-terracotta-500"></i>
+      </button>
+      <div class="pt-2">
+        <a id="mobile-wa-cta" href="#" target="_blank" rel="noopener noreferrer"
+           class="w-full inline-flex items-center justify-center gap-2 bg-ink-900 text-white text-sm font-semibold px-5 py-3 rounded-full">
+          <span>Order on WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN PAGE VIEWPORT                                                    -->
+  <!-- ===================================================================== -->
+  <main id="app-root" class="min-h-[calc(100vh-5rem)]"></main>
+
+  <!-- ===================================================================== -->
+  <!-- PERSISTENT FOOTER & DIRECT ORDER BAR                                  -->
+  <!-- ===================================================================== -->
+  <footer class="bg-parchment-100 border-t border-hairline mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-hairline">
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-ink-900 text-parchment-100 flex items-center justify-center">
+              <i data-lucide="paw-print" class="w-4 h-4"></i>
+            </span>
+            <span class="font-editorial text-xl font-bold text-ink-900">CocoMylo</span>
+          </div>
+          <p id="footer-subtitle" class="text-xs sm:text-sm text-stone-600">
+            Human-grade · Vet-backed · Pet-approved
+          </p>
+        </div>
+
+        <!-- Direct Order & Social Pills -->
+        <div id="footer-channel-pills" class="flex flex-wrap items-center gap-2.5"></div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+        <div class="flex flex-wrap items-center gap-4 font-medium">
+          <button type="button" onclick="navigateTo('home')" class="hover:text-ink-900">Home</button>
+          <button type="button" onclick="navigateTo('products')" class="hover:text-ink-900">Products</button>
+          <button type="button" onclick="navigateTo('reviews')" class="hover:text-ink-900">Reviews</button>
+          <button type="button" onclick="navigateTo('helpdesk')" class="hover:text-ink-900">Help Desk</button>
+          <button type="button" onclick="navigateTo('admin')" class="hover:text-ink-900 inline-flex items-center gap-1">
+            <i data-lucide="lock" class="w-3 h-3"></i> Admin
+          </button>
+        </div>
+        <p>© 2026 CocoMylo (<span id="footer-handle">@cocomylo</span>). All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Persistent Floating Quick-Order Pill -->
+  <a id="floating-wa-pill" href="#" target="_blank" rel="noopener noreferrer" aria-label="Order on WhatsApp"
+     class="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 bg-ink-900 hover:bg-ink-800 text-white px-4 py-3 rounded-full shadow-xl border border-white/10 transition-all hover:scale-105 text-xs sm:text-sm font-semibold">
+    <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i>
+    <span>Order on WhatsApp</span>
+  </a>
+
+  <!-- ===================================================================== -->
+  <!-- LIGHTBOX & PRODUCT ORDER MODAL                                        -->
+  <!-- ===================================================================== -->
+  <div id="modal-backdrop" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink-950/80 backdrop-blur-sm" onclick="if (event.target === this) closeModal();">
+    <div class="bg-parchment-50 border border-hairline rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl view-enter">
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div id="toast-stack" class="fixed top-24 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION SCRIPT: COMPLETE STOREFRONT + SHA-256 AUTH + CMS          -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * -----------------------------------------------------------------------
+     * 1. SYNCHRONOUS PURE-JS SHA-256 & LOCKED-DOWN ADMIN AUTHENTICATION
+     *    Dedicated localStorage key: "cocomylo_admin_auth_v5"
+     *    Dedicated sessionStorage key: "cocomylo_admin_session_v5"
+     * -----------------------------------------------------------------------
+     */
+    function sha256Hex(str) {
+      const utf8 = unescape(encodeURIComponent(String(str)));
+      function rightRotate(value, amount) {
+        return (value >>> amount) | (value << (32 - amount));
+      }
+      const mathPow = Math.pow;
+      const maxWord = mathPow(2, 32);
+      const lengthProperty = 'length';
+      let i, j;
+      let result = '';
+
+      const words = [];
+      const asciiBitLength = utf8[lengthProperty] * 8;
+
+      const hash = sha256Hex.h = sha256Hex.h || [];
+      const k = sha256Hex.k = sha256Hex.k || [];
+      let primeCounter = k[lengthProperty];
+
+      const isComposite = {};
+      for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (i = 0; i < 313; i += candidate) {
+            isComposite[i] = candidate;
+          }
+          hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+
+      let padded = utf8 + '\x80';
+      while ((padded[lengthProperty] % 64) - 56) padded += '\x00';
+      for (i = 0; i < padded[lengthProperty]; i++) {
+        j = padded.charCodeAt(i);
+        words[i >> 2] |= j << (((3 - i) % 4) * 8);
+      }
+      words[words[lengthProperty]] = (asciiBitLength / maxWord) | 0;
+      words[words[lengthProperty]] = asciiBitLength;
+
+      for (j = 0; j < words[lengthProperty];) {
+        const w = words.slice(j, (j += 16));
+        const oldHash = hash.slice(0);
+
+        for (i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = hash[0], e = hash[4];
+          const temp1 =
+            hash[7] +
+            (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+            ((e & hash[5]) ^ (~e & hash[6])) +
+            k[i] +
+            (w[i] =
+              i < 16
+                ? w[i]
+                : (w[i - 16] +
+                    (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+                    w[i - 7] +
+                    (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) |
+                  0);
+          const temp2 =
+            (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
+            ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+
+          hash.unshift((temp1 + temp2) | 0);
+          hash[4] = (hash[4] + temp1) | 0;
+          hash.pop();
+        }
+
+        for (i = 0; i < 8; i++) {
+          hash[i] = (hash[i] + oldHash[i]) | 0;
+        }
+      }
+
+      for (i = 0; i < 8; i++) {
+        for (j = 3; j + 1; j--) {
+          const b = (hash[i] >> (j * 8)) & 255;
+          result += (b < 16 ? '0' : '') + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    // Precomputed SHA-256 hex digest (zero plaintext password stored in source code)
+    const DEFAULT_ADMIN_HASH = '1216cb0c774d1468582680f9b117b96be2202c33a511e2a794c485549ff577bd';
+    const LEGACY_BROKEN_HASH = '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9';
+    const AUTH_STORAGE_KEY = 'cocomylo_admin_auth_v5';
+    const AUTH_SESSION_KEY = 'cocomylo_admin_session_v5';
+
+    function isValidHex64(h) {
+      return typeof h === 'string' && /^[a-f0-9]{64}$/i.test(h);
+    }
+
+    function getAdminAuthRecord() {
+      const fallback = { hash: DEFAULT_ADMIN_HASH, isCustom: false };
+      try {
+        const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(fallback));
+          return fallback;
+        }
+        const parsed = JSON.parse(raw);
+        if (
+          !parsed ||
+          !isValidHex64(parsed.hash) ||
+          parsed.hash.toLowerCase() === LEGACY_BROKEN_HASH
+        ) {
+          localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(fallback));
+          return fallback;
+        }
+        return {
+          hash: parsed.hash.toLowerCase(),
+          isCustom: Boolean(parsed.isCustom)
+        };
+      } catch (_) {
+        try { localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(fallback)); } catch (__) {}
+        return fallback;
+      }
+    }
+
+    function setAdminAuthRecord(record) {
+      try {
+        localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(record));
+      } catch (_) {}
+    }
+
+    let adminAuthRecord = getAdminAuthRecord();
+    let isAdminLoggedIn = false;
+    try {
+      isAdminLoggedIn = sessionStorage.getItem(AUTH_SESSION_KEY) === adminAuthRecord.hash;
+    } catch (_) {
+      isAdminLoggedIn = false;
+    }
+
+    /**
+     * -----------------------------------------------------------------------
+     * 2. INDEXEDDB REAL MEDIA VAULT (CocoMyloMediaVault)
+     *    Stores the user's 10 authentic .jpg & .mp4 files persistently
+     * -----------------------------------------------------------------------
+     */
+    const KNOWN_BRAND_FILES = [
+      { filename: 'snapgram.io_2enzrp2o4k6n.mp4', type: 'video', label: 'Ashwagandha & Golden Chicken Jerky Reel' },
+      { filename: 'snapgram.io_3vb2h0rvz0yn.mp4', type: 'video', label: 'Where the Sky Meets the Smell of Rain' },
+      { filename: 'snapgram.io_6joxt294eeoc.mp4', type: 'video', label: 'Some Impossible Miracle of Timing' },
+      { filename: 'snapgram.io_isylhdtijf2g.mp4', type: 'video', label: 'Every Story is a Love Story (Gaur City 2)' },
+      { filename: 'snapgram.io_rwu7s5fdafyr.mp4', type: 'video', label: 'In February 2021 We Met — Coco & Mylo' },
+      { filename: 'snapgram.io_un7i4jllajbn.mp4', type: 'video', label: 'Treats for Cats & Dogs Reel' },
+      { filename: 'hsjmza.jpg', type: 'image', label: 'Coco, Mylo & The Pack by the Lights' },
+      { filename: 'snapgram.io_ag5c9csjjbqy.jpg', type: 'image', label: 'Balcony Buddies Under City Lights' },
+      { filename: 'snapgram.io_d4eiz805e4pg.jpg', type: 'image', label: 'Coco Smiling in Her Rainbow Harness' },
+      { filename: 'snapgram.io_t1d3h1cun64h.jpg', type: 'image', label: 'Three Best Friends Portrait' }
+    ];
+
+    const mediaBlobUrls = {};
+    const failedRelativeFiles = {};
+
+    function openMediaDb() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          reject(new Error('IndexedDB unavailable'));
+          return;
+        }
+        const req = indexedDB.open('CocoMyloMediaVault', 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains('files')) {
+            db.createObjectStore('files', { keyPath: 'filename' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveBlobToVault(filename, fileOrBlob) {
+      const cleanName = filename.trim();
+      const url = URL.createObjectURL(fileOrBlob);
+      if (mediaBlobUrls[cleanName]) {
+        try { URL.revokeObjectURL(mediaBlobUrls[cleanName]); } catch (_) {}
+      }
+      mediaBlobUrls[cleanName] = url;
+      delete failedRelativeFiles[cleanName];
+
+      try {
+        const db = await openMediaDb();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction('files', 'readwrite');
+          tx.objectStore('files').put({
+            filename: cleanName,
+            blob: fileOrBlob,
+            mime: fileOrBlob.type || '',
+            updatedAt: Date.now()
+          });
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (_) {}
+      return url;
+    }
+
+    async function hydrateVaultFromDb() {
+      try {
+        const db = await openMediaDb();
+        const records = await new Promise((resolve, reject) => {
+          const tx = db.transaction('files', 'readonly');
+          const req = tx.objectStore('files').getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+        records.forEach((rec) => {
+          if (rec && rec.filename && rec.blob) {
+            mediaBlobUrls[rec.filename] = URL.createObjectURL(rec.blob);
+          }
+        });
+      } catch (_) {}
+    }
+
+    function getLoadedRealFilesCount() {
+      return KNOWN_BRAND_FILES.filter(f => Boolean(mediaBlobUrls[f.filename])).length;
+    }
+
+    function isVideoFilename(filename) {
+      return /\.(mp4|webm|mov|m4v)$/i.test(filename || '');
+    }
+
+    function resolveMediaSrc(filename) {
+      if (!filename) return '';
+      if (/^(blob:|data:|https?:\/\/)/i.test(filename)) return filename;
+      if (mediaBlobUrls[filename]) return mediaBlobUrls[filename];
+      return './' + filename;
+    }
+
+    function handleMediaLoadError(el, filename) {
+      failedRelativeFiles[filename] = true;
+      const wrapper = el.closest('[data-media-slot]');
+      if (!wrapper) return;
+      wrapper.innerHTML = `
+        <div class="w-full h-full min-h-[210px] bg-parchment-200/90 border border-dashed border-terracotta-500/50 flex flex-col items-center justify-center p-5 text-center select-none">
+          <div class="w-10 h-10 rounded-2xl bg-white text-terracotta-500 flex items-center justify-center shadow-sm mb-2.5">
+            <i data-lucide="${isVideoFilename(filename) ? 'film' : 'image'}" class="w-5 h-5"></i>
+          </div>
+          <p class="text-xs font-bold text-ink-900 break-all max-w-[230px]">${escapeHtml(filename)}</p>
+          <p class="text-[11px] text-stone-500 mt-1">Select your local CocoMylo files to preview</p>
+          <button type="button" onclick="event.stopPropagation(); openRealFilesPicker();"
+                  class="mt-3 px-3.5 py-1.5 rounded-full bg-ink-900 text-white text-[11px] font-semibold hover:bg-ink-800 transition-colors">
+            Attach Files
+          </button>
+        </div>
+      `;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderMediaElement(filename, altText, extraClasses = 'w-full h-full object-cover', videoOpts = {}) {
+      const src = resolveMediaSrc(filename);
+      const isVid = isVideoFilename(filename);
+
+      if (failedRelativeFiles[filename] && !mediaBlobUrls[filename]) {
+        return `
+          <div data-media-slot="${escapeAttr(filename)}" class="w-full h-full min-h-[210px] bg-parchment-200/90 border border-dashed border-terracotta-500/50 flex flex-col items-center justify-center p-5 text-center">
+            <div class="w-10 h-10 rounded-2xl bg-white text-terracotta-500 flex items-center justify-center shadow-sm mb-2.5">
+              <i data-lucide="${isVid ? 'film' : 'image'}" class="w-5 h-5"></i>
+            </div>
+            <p class="text-xs font-bold text-ink-900 break-all max-w-[230px]">${escapeHtml(filename)}</p>
+            <p class="text-[11px] text-stone-500 mt-1">Select your local CocoMylo files to preview</p>
+            <button type="button" onclick="event.stopPropagation(); openRealFilesPicker();"
+                    class="mt-3 px-3.5 py-1.5 rounded-full bg-ink-900 text-white text-[11px] font-semibold hover:bg-ink-800 transition-colors">
+              Attach Files
+            </button>
+          </div>
+        `;
+      }
+
+      if (isVid) {
+        const autoplayAttr = videoOpts.autoplay ? 'autoplay loop muted playsinline' : 'muted playsinline preload="metadata"';
+        const controlsAttr = videoOpts.controls ? 'controls' : '';
+        return `
+          <div data-media-slot="${escapeAttr(filename)}" class="w-full h-full relative bg-ink-950">
+            <video src="${escapeAttr(src)}"
+                   ${autoplayAttr}
+                   ${controlsAttr}
+                   onerror="handleMediaLoadError(this, '${escapeAttr(filename)}')"
+                   class="${escapeAttr(extraClasses)}"></video>
+          </div>
+        `;
+      }
+
+      return `
+        <div data-media-slot="${escapeAttr(filename)}" class="w-full h-full relative bg-parchment-200">
+          <img src="${escapeAttr(src)}"
+               alt="${escapeAttr(altText || filename)}"
+               loading="lazy"
+               onerror="handleMediaLoadError(this, '${escapeAttr(filename)}')"
+               class="${escapeAttr(extraClasses)}" />
+        </div>
+      `;
+    }
+
+    /**
+     * -----------------------------------------------------------------------
+     * 3. STOREFRONT & CMS STATE (DEFAULT + LOCALSTORAGE PERSISTENCE)
+     * -----------------------------------------------------------------------
+     */
+    const CMS_STORAGE_KEY = 'cocomylo_cms_state_v5';
+
+    const DEFAULT_CMS_STATE = {
+      hero: {
+        eyebrow: 'Human-grade · Vet-backed · Pet-approved',
+        headline: 'Clean food for the ones who love you most.',
+        subheadline: 'Born from our journey with Coco & Mylo, crafted in small batches for a healthier, calmer life for canines & felines.',
+        primaryCta: 'Shop products',
+        secondaryCta: 'Follow on Instagram',
+        featuredMedia: [
+          'snapgram.io_2enzrp2o4k6n.mp4',
+          'snapgram.io_d4eiz805e4pg.jpg',
+          'snapgram.io_ag5c9csjjbqy.jpg',
+          'hsjmza.jpg'
+        ]
+      },
+      storyPillars: [
+        {
+          eyebrow: 'Human-Grade Kitchen',
+          title: 'Real Farm Chicken & Herbs',
+          description: 'Slow-dehydrated whole chicken breast infused with organic Ashwagandha and turmeric—zero fillers, meals, or preservatives.'
+        },
+        {
+          eyebrow: 'Vet-Backed Formulations',
+          title: 'Clean Protein, Calm Moments',
+          description: 'Balanced recipes formulated with veterinary nutritionists to support digestion, glossy coats, and everyday calm.'
+        },
+        {
+          eyebrow: 'Born From Rescue Love',
+          title: 'Inspired by Coco & Mylo',
+          description: 'Every pouch starts with the bond we share with our own pack in Gaur City—tested and approved by real dogs and cats.'
+        }
+      ],
+      products: [
+        {
+          id: 'prod-1',
+          audience: 'For Dogs & Cats',
+          category: 'Chicken Jerky',
+          name: 'Ashwagandha Chicken Jerky',
+          tagline: 'Clean protein, calm moments',
+          description: 'Slow-dehydrated human-grade chicken breast strips infused with organic Ashwagandha root to ease travel, thunder, and separation stress.',
+          price: '₹449',
+          weight: '100g Resealable Pouch',
+          ingredients: ['Farm-Fresh Chicken Breast (92%)', 'Organic Ashwagandha Root', 'Cold-Pressed Coconut Oil', 'Turmeric'],
+          mediaFilename: 'snapgram.io_2enzrp2o4k6n.mp4',
+          featured: true
+        },
+        {
+          id: 'prod-2',
+          audience: 'For Dogs & Cats',
+          category: 'Chicken Jerky',
+          name: 'Golden Chicken Jerky',
+          tagline: 'Everyday single-protein reward',
+          description: 'Crisp, tender golden-roasted chicken strips rich in lean amino acids for training sessions, picky eaters, and healthy coats.',
+          price: '₹399',
+          weight: '100g Resealable Pouch',
+          ingredients: ['Human-Grade Chicken Breast (96%)', 'Golden Turmeric', 'Black Pepper Extract', 'Rosemary'],
+          mediaFilename: 'snapgram.io_un7i4jllajbn.mp4',
+          featured: true
+        },
+        {
+          id: 'prod-3',
+          audience: 'For Puppies & Kittens',
+          category: 'Starter Packs',
+          name: 'Coco & Mylo Duo Starter Pack',
+          tagline: 'A healthy first step',
+          description: 'Includes both Ashwagandha Chicken Jerky and Golden Chicken Jerky pouches—crafted for gentle digestion and joyful bonding.',
+          price: '₹799',
+          weight: '2 × 100g Pouches',
+          ingredients: ['1× Ashwagandha Chicken Jerky (100g)', '1× Golden Chicken Jerky (100g)', 'Feeding & Portion Guide'],
+          mediaFilename: 'snapgram.io_d4eiz805e4pg.jpg',
+          featured: true
+        },
+        {
+          id: 'prod-4',
+          audience: 'For Dogs',
+          category: 'Calming & Functional',
+          name: 'Rainy Evening Calm Bundle',
+          tagline: 'Soothing treats for monsoon & fireworks',
+          description: 'Double pack of Ashwagandha Chicken Jerky formulated for anxious pups during thunderstorms, festivals, and vet visits.',
+          price: '₹849',
+          weight: '2 × 100g Pouches',
+          ingredients: ['Double Ashwagandha Chicken Jerky', 'Chamomile Dusting', 'Zero Grain or Glycerin'],
+          mediaFilename: 'snapgram.io_3vb2h0rvz0yn.mp4',
+          featured: false
+        }
+      ],
+      instagramPosts: [
+        {
+          id: 'ig-1',
+          caption: 'Clean protein, calm moments — Ashwagandha & Golden Chicken Jerky',
+          mediaFilename: 'snapgram.io_2enzrp2o4k6n.mp4',
+          likes: '1.4k',
+          date: '2 days ago'
+        },
+        {
+          id: 'ig-2',
+          caption: 'Where the sky meets the smell of rain with Coco',
+          mediaFilename: 'snapgram.io_3vb2h0rvz0yn.mp4',
+          likes: '2.1k',
+          date: '5 days ago'
+        },
+        {
+          id: 'ig-3',
+          caption: 'Some impossible miracle of timing brought our pack together',
+          mediaFilename: 'snapgram.io_6joxt294eeoc.mp4',
+          likes: '3.4k',
+          date: '1 week ago'
+        },
+        {
+          id: 'ig-4',
+          caption: 'Every story is a love story — Gaur City 2 rescue memories',
+          mediaFilename: 'snapgram.io_isylhdtijf2g.mp4',
+          likes: '4.2k',
+          date: '2 weeks ago'
+        },
+        {
+          id: 'ig-5',
+          caption: 'In February 2021 we met — Coco & Mylo origin reel',
+          mediaFilename: 'snapgram.io_rwu7s5fdafyr.mp4',
+          likes: '5.8k',
+          date: '3 weeks ago'
+        },
+        {
+          id: 'ig-6',
+          caption: 'Treats for cats & dogs — crunchy, clean & single-ingredient',
+          mediaFilename: 'snapgram.io_un7i4jllajbn.mp4',
+          likes: '1.9k',
+          date: '1 month ago'
+        },
+        {
+          id: 'ig-7',
+          caption: 'Evening lights and patient eyes waiting for jerky time',
+          mediaFilename: 'hsjmza.jpg',
+          likes: '980',
+          date: '1 month ago'
+        },
+        {
+          id: 'ig-8',
+          caption: 'Balcony buddies under the city night lights',
+          mediaFilename: 'snapgram.io_ag5c9csjjbqy.jpg',
+          likes: '1.2k',
+          date: '1 month ago'
+        },
+        {
+          id: 'ig-9',
+          caption: 'Coco smiling bright in her rainbow harness',
+          mediaFilename: 'snapgram.io_d4eiz805e4pg.jpg',
+          likes: '1.6k',
+          date: '2 months ago'
+        },
+        {
+          id: 'ig-10',
+          caption: 'The three musketeers ready for taste-testing duty',
+          mediaFilename: 'snapgram.io_t1d3h1cun64h.jpg',
+          likes: '1.5k',
+          date: '2 months ago'
+        }
+      ],
+      reviews: [
+        {
+          id: 'rev-1',
+          author: 'Ananya Sharma',
+          petName: 'Bruno · 3y Golden Retriever',
+          rating: 5,
+          comment: 'Bruno used to pace nonstop during thunderstorms. After 10 days on CocoMylo Ashwagandha Chicken Jerky, he settles right down on his bed and loves the crunch!',
+          date: 'Verified WhatsApp Buyer'
+        },
+        {
+          id: 'rev-2',
+          author: 'Rohan & Meera Kapoor',
+          petName: 'Simba & Nala · Indie Dog & Tabby Cat',
+          rating: 5,
+          comment: 'Finally one treat pouch both our Indie pup and picky tabby cat go crazy for! You can literally see real chicken fibers—zero artificial smell.',
+          date: 'Verified Instagram Follower'
+        },
+        {
+          id: 'rev-3',
+          author: 'Dr. Kavita Nair',
+          petName: 'Mochi · 1y Shih Tzu',
+          rating: 5,
+          comment: 'As a vet-conscious pet parent, I inspect every label. Clean single-source chicken breast with real Ashwagandha and zero glycerin makes CocoMylo stand apart.',
+          date: 'Verified Repeat Order'
+        }
+      ],
+      faqs: [
+        {
+          question: 'Are CocoMylo treats safe for both dogs and cats?',
+          answer: 'Yes! Both our Ashwagandha Chicken Jerky and Golden Chicken Jerky are made from 100% human-grade chicken breast and pet-safe herbs, suitable for dogs and cats over 3 months old.'
+        },
+        {
+          question: 'How do I place an order and how fast is delivery?',
+          answer: 'Click any "Order on WhatsApp" or "Buy now" button to send a pre-filled order message directly to our team (+91 91185 79083). Orders ship within 24 hours across India.'
+        },
+        {
+          question: 'How does Ashwagandha help anxious pets?',
+          answer: 'Organic Ashwagandha is a gentle adaptogen that helps regulate cortisol levels in pets—supporting calmness during monsoon thunder, fireworks, car rides, and separation.'
+        },
+        {
+          question: 'What is the shelf life and how should I store the pouches?',
+          answer: 'Unopened pouches stay fresh for 6 months in a cool, dry place. Once opened, reseal tightly and consume within 30 days (or refrigerate for extended crispness).'
+        }
+      ],
+      contact: {
+        whatsappNumber: '919118579083',
+        whatsappDisplay: '+91 91185 79083',
+        instagramHandle: '@cocomylo',
+        instagramUrl: 'https://www.instagram.com/cocomylo/',
+        facebookUrl: 'https://www.facebook.com/',
+        email: 'hello@cocomylo.com'
+      },
+      queries: [
+        {
+          name: 'Priya Verma',
+          email: 'priya.v@example.com',
+          petInfo: '2-year-old Beagle',
+          topic: 'Bulk / Subscription Order',
+          message: 'Hi CocoMylo team! Do you offer a monthly 4-pouch subscription box for Ashwagandha Chicken Jerky?',
+          createdAt: '2026-12-14 18:30'
+        }
+      ]
+    };
+
+    function loadCmsState() {
+      try {
+        const raw = localStorage.getItem(CMS_STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_CMS_STATE));
+        const parsed = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(DEFAULT_CMS_STATE)),
+          ...parsed,
+          hero: { ...DEFAULT_CMS_STATE.hero, ...(parsed.hero || {}) },
+          contact: { ...DEFAULT_CMS_STATE.contact, ...(parsed.contact || {}) }
+        };
+      } catch (_) {
+        return JSON.parse(JSON.stringify(DEFAULT_CMS_STATE));
+      }
+    }
+
+    let state = loadCmsState();
+    let currentRoute = 'home';
+    let heroSlideIndex = 0;
+    let igFilter = 'all';
+    let productCategory = 'All';
+    let productSearch = '';
+    let orderModalQty = 1;
+    let adminTab = 'media';
+
+    function saveCmsState() {
+      try {
+        localStorage.setItem(CMS_STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+      syncGlobalChrome();
+    }
+
+    /**
+     * -----------------------------------------------------------------------
+     * 4. ESCAPING, TOASTS & ORDER URL BUILDERS
+     * -----------------------------------------------------------------------
+     */
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    function showToast(message, type = 'info') {
+      const stack = document.getElementById('toast-stack');
+      if (!stack) return;
+      const colors = {
+        success: 'bg-ink-900 text-white border-emerald-500/40',
+        error: 'bg-rose-600 text-white border-rose-400',
+        info: 'bg-ink-900 text-white border-white/15'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-5 py-3 rounded-full text-xs sm:text-sm font-semibold shadow-xl border ${colors[type] || colors.info} view-enter`;
+      el.textContent = message;
+      stack.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => el.remove(), 320);
+      }, 3200);
+    }
+
+    function buildWhatsAppUrl(customText) {
+      const num = (state.contact.whatsappNumber || '919118579083').replace(/[^\d]/g, '');
+      const text = customText || "Hi CocoMylo! I'd like to place an order.";
+      return `https://wa.me/${num}?text=${encodeURIComponent(text)}`;
+    }
+
+    function buildMailtoUrl(subject, body) {
+      const email = state.contact.email || 'hello@cocomylo.com';
+      return `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    /**
+     * -----------------------------------------------------------------------
+     * 5. NAVIGATION & GLOBAL CHROME SYNC
+     * -----------------------------------------------------------------------
+     */
+    function navigateTo(page) {
+      const validPages = ['home', 'products', 'reviews', 'helpdesk', 'admin'];
+      currentRoute = validPages.includes(page) ? page : 'home';
+      try {
+        window.history.replaceState(null, '', '#' + currentRoute);
+      } catch (_) {}
+      syncGlobalChrome();
+      renderCurrentPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileDrawer() {
+      const drawer = document.getElementById('mobile-drawer');
+      if (!drawer) return;
+      drawer.classList.toggle('hidden');
+    }
+
+    function syncGlobalChrome() {
+      const waHref = buildWhatsAppUrl();
+      ['header-wa-cta', 'mobile-wa-cta', 'floating-wa-pill'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.href = waHref;
+      });
+
+      // Active desktop & mobile nav highlights
+      document.querySelectorAll('.nav-link').forEach((btn) => {
+        const active = btn.getAttribute('data-nav') === currentRoute;
+        btn.className = `nav-link px-3.5 py-2 rounded-full text-sm font-semibold transition-colors inline-flex items-center gap-1.5 ${
+          active ? 'bg-ink-900 text-white' : 'text-stone-700 hover:bg-parchment-200 hover:text-ink-900'
+        }`;
+      });
+
+      document.querySelectorAll('[data-nav-m]').forEach((btn) => {
+        const active = btn.getAttribute('data-nav-m') === currentRoute;
+        btn.className = `w-full text-left px-4 py-3 rounded-2xl text-sm font-semibold flex items-center justify-between ${
+          active ? 'bg-ink-900 text-white' : 'text-stone-700 hover:bg-parchment-200'
+        }`;
+      });
+
+      const lockIcon = document.getElementById('nav-admin-lock');
+      if (lockIcon) {
+        lockIcon.setAttribute('data-lucide', isAdminLoggedIn ? 'unlock' : 'lock');
+      }
+
+      const footerHandle = document.getElementById('footer-handle');
+      if (footerHandle) footerHandle.textContent = state.contact.instagramHandle || '@cocomylo';
+
+      const footerPills = document.getElementById('footer-channel-pills');
+      if (footerPills) {
+        footerPills.innerHTML = `
+          <a href="${escapeAttr(waHref)}" target="_blank" rel="noopener noreferrer"
+             class="px-4 py-2.5 rounded-full bg-ink-900 text-white text-xs font-semibold hover:bg-ink-800 transition-colors">
+            WhatsApp (${escapeHtml(state.contact.whatsappDisplay)})
+          </a>
+          <a href="${escapeAttr(state.contact.instagramUrl)}" target="_blank" rel="noopener noreferrer"
+             class="px-4 py-2.5 rounded-full bg-white border border-hairline text-ink-900 text-xs font-semibold hover:border-ink-900 transition-colors">
+            Instagram (${escapeHtml(state.contact.instagramHandle)})
+          </a>
+          <a href="${escapeAttr(state.contact.facebookUrl)}" target="_blank" rel="noopener noreferrer"
+             class="px-4 py-2.5 rounded-full bg-white border border-hairline text-ink-900 text-xs font-semibold hover:border-ink-900 transition-colors">
+            Facebook
+          </a>
+          <a href="mailto:${escapeAttr(state.contact.email)}"
+             class="px-4 py-2.5 rounded-full bg-white border border-hairline text-ink-900 text-xs font-semibold hover:border-ink-900 transition-colors">
+            ${escapeHtml(state.contact.email)}
+          </a>
+        `;
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderCurrentPage() {
+      const root = document.getElementById('app-root');
+      if (!root) return;
+
+      if (currentRoute === 'home') root.innerHTML = renderHomeView();
+      else if (currentRoute === 'products') root.innerHTML = renderProductsView();
+      else if (currentRoute === 'reviews') root.innerHTML = renderReviewsView();
+      else if (currentRoute === 'helpdesk') root.innerHTML = renderHelpDeskView();
+      else if (currentRoute === 'admin') root.innerHTML = renderAdminView();
+
+      if (window.lucide) lucide.createIcons();
+      init3DTiltCards();
+      initScrollReveal();
+    }
+
+    /**
+     * -----------------------------------------------------------------------
+     * 6. 3D PERSPECTIVE TILT & SCROLL REVEAL MOTION SYSTEM
+     * -----------------------------------------------------------------------
+     */
+    function init3DTiltCards() {
+      document.querySelectorAll('.tilt-surface').forEach((card) => {
+        if (card.dataset.tiltBound) return;
+        card.dataset.tiltBound = '1';
+
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const px = (x / rect.width) * 100;
+          const py = (y / rect.height) * 100;
+          const rotateY = ((x / rect.width) - 0.5) * 7;
+          const rotateX = (0.5 - (y / rect.height)) * 7;
+
+          card.style.setProperty('--sheen-x', `${px}%`);
+          card.style.setProperty('--sheen-y', `${py}%`);
+          card.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-3px)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
+        });
+      });
+    }
+
+    function initScrollReveal() {
+      const targets = document.querySelectorAll('.scroll-reveal');
+      if (!('IntersectionObserver' in window)) {
+        targets.forEach((el) => el.classList.add('revealed'));
+        return;
+      }
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('revealed');
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+      targets.forEach((el) => io.observe(el));
+    }
+
+    /**
+     * -----------------------------------------------------------------------
+     * 7. LOCAL REAL MEDIA PICKER & DRAG-AND-DROP HANDLERS
+     * -----------------------------------------------------------------------
+     */
+    function openRealFilesPicker() {
+      const input = document.getElementById('real-files-picker');
+      if (input) input.click();
+    }
+
+    function openRealFolderPicker() {
+      const input = document.getElementById('real-folder-picker');
+      if (input) input.click();
+    }
+
+    async function ingestFileList(fileList) {
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+      let boundCount = 0;
+
+      for (const file of files) {
+        if (!file.type.startsWith('image/') && !file.type.startsWith('video/')) continue;
+        await saveBlobToVault(file.name, file);
+        boundCount++;
+      }
+
+      if (boundCount > 0) {
+        showToast(`Loaded ${boundCount} authentic CocoMylo media file${boundCount > 1 ? 's' : ''}!`, 'success');
+        renderCurrentPage();
+      }
+    }
+
+    function handleSelectedRealFiles(event) {
+      ingestFileList(event.target.files);
+      event.target.value = '';
+    }
+
+    // Window-wide drag & drop support
+    let dragDepth = 0;
+    window.addEventListener('dragenter', (e) => {
+      e.preventDefault();
+      dragDepth++;
+      const overlay = document.getElementById('dropzone-overlay');
+      if (overlay) {
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+      }
+    });
+    window.addEventListener('dragover', (e) => {
+      e.preventDefault();
+    });
+    window.addEventListener('dragleave', (e) => {
+      e.preventDefault();
+      dragDepth = Math.max(0, dragDepth - 1);
+      if (dragDepth === 0) {
+        const overlay = document.getElementById('dropzone-overlay');
+        if (overlay) {
+          overlay.classList.add('hidden');
+          overlay.classList.remove('flex');
+        }
+      }
+    });
+    window.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dragDepth = 0;
+      const overlay = document.getElementById('dropzone-overlay');
+      if (overlay) {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+      }
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+        ingestFileList(e.dataTransfer.files);
+      }
+    });
+
+    /**
+     * -----------------------------------------------------------------------
+     * 8. PAGE 1: HOME VIEW
+     * -----------------------------------------------------------------------
+     */
+    function setHeroSlide(idx) {
+      heroSlideIndex = idx;
+      renderCurrentPage();
+    }
+
+    function setIgFilter(filter) {
+      igFilter = filter;
+      renderCurrentPage();
+    }
+
+    function renderHomeView() {
+      const { hero, storyPillars, products, instagramPosts, contact } = state;
+      const slides = hero.featuredMedia && hero.featuredMedia.length
+        ? hero.featuredMedia
+        : ['snapgram.io_2enzrp2o4k6n.mp4', 'snapgram.io_d4eiz805e4pg.jpg'];
+      const activeSlide = slides[heroSlideIndex % slides.length];
+      const featuredProducts = products.filter((p) => p.featured);
+      const loadedCount = getLoadedRealFilesCount();
+
+      const filteredIg = instagramPosts.filter((post) => {
+        if (igFilter === 'videos') return isVideoFilename(post.mediaFilename);
+        if (igFilter === 'photos') return !isVideoFilename(post.mediaFilename);
+        return true;
+      });
+
+      return `
+        <div class="view-enter">
+          <!-- HERO SECTION -->
+          <section class="pt-10 pb-16 sm:pt-16 sm:pb-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                <!-- Left Column: Editorial Typography & Dual Pill CTAs -->
+                <div class="lg:col-span-6 space-y-6">
+                  <p class="text-xs sm:text-sm font-bold text-terracotta-500 tracking-wide">
+                    ${escapeHtml(hero.eyebrow)}
+                  </p>
+
+                  <h1 class="font-editorial text-4xl sm:text-6xl lg:text-[4.15rem] font-bold text-ink-900 leading-[1.06]">
+                    ${escapeHtml(hero.headline)}
+                  </h1>
+
+                  <p class="text-base sm:text-lg text-stone-600 max-w-xl leading-relaxed">
+                    ${escapeHtml(hero.subheadline)}
+                  </p>
+
+                  <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                    <button type="button" onclick="navigateTo('products')"
+                            class="px-7 py-3.5 rounded-full bg-ink-900 hover:bg-ink-800 text-white text-sm font-semibold shadow-pill transition-all hover:-translate-y-0.5">
+                      ${escapeHtml(hero.primaryCta)}
+                    </button>
+                    <a href="${escapeAttr(contact.instagramUrl)}" target="_blank" rel="noopener noreferrer"
+                       class="px-7 py-3.5 rounded-full bg-white hover:bg-parchment-200 border border-hairline text-ink-900 text-sm font-semibold transition-all">
+                      ${escapeHtml(hero.secondaryCta)}
+                    </a>
+                  </div>
+
+                  ${loadedCount < 10 ? `
+                    <div class="pt-2">
+                      <div class="inline-flex flex-wrap items-center gap-3 px-4 py-2.5 rounded-2xl bg-parchment-200/80 border border-hairline text-xs text-stone-700">
+                        <span>Local pack media: <strong>${loadedCount}/10</strong> loaded</span>
+                        <button type="button" onclick="openRealFilesPicker()" class="font-bold text-terracotta-600 underline hover:text-ink-900">
+                          Select your 10 .jpg/.mp4 files
+                        </button>
+                      </div>
+                    </div>
+                  ` : ''}
+                </div>
+
+                <!-- Right Column: Real Pack Media Showcase Card with 3D Tilt -->
+                <div class="lg:col-span-6 tilt-scene">
+                  <div class="tilt-surface bg-parchment-200 rounded-[2rem] p-3 sm:p-4 border border-hairline shadow-elevated">
+                    <div class="relative aspect-[4/4] sm:aspect-[5/4] rounded-[1.5rem] overflow-hidden bg-ink-950">
+                      ${renderMediaElement(activeSlide, 'CocoMylo pack showcase', 'w-full h-full object-cover', { autoplay: true })}
+
+                      <div class="absolute top-3.5 left-3.5 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md text-ink-900 text-xs font-bold shadow-sm">
+                        ${escapeHtml(contact.instagramHandle)}
+                      </div>
+
+                      <button type="button"
+                              onclick="openMediaLightbox('${escapeAttr(instagramPosts[heroSlideIndex % instagramPosts.length]?.id || 'ig-1')}')"
+                              class="absolute bottom-3.5 right-3.5 px-3.5 py-1.5 rounded-full bg-ink-900/85 hover:bg-ink-900 text-white text-xs font-semibold backdrop-blur-md inline-flex items-center gap-1.5">
+                        <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                        <span>Expand</span>
+                      </button>
+                    </div>
+
+                    <!-- Slide Switcher Pills -->
+                    <div class="flex items-center justify-between gap-2 pt-3 px-1">
+                      <span class="text-xs font-semibold text-stone-600 truncate">
+                        ${escapeHtml(activeSlide)}
+                      </span>
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        ${slides.map((_, idx) => `
+                          <button type="button"
+                                  onclick="setHeroSlide(${idx})"
+                                  aria-label="Slide ${idx + 1}"
+                                  class="h-2 rounded-full transition-all ${idx === (heroSlideIndex % slides.length) ? 'w-6 bg-ink-900' : 'w-2 bg-stone-400/60 hover:bg-stone-600'}"></button>
+                        `).join('')}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- BRAND STORY PILLARS -->
+          <section class="py-12 sm:py-16 border-t border-hairline scroll-reveal">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="max-w-2xl mb-10">
+                <p class="text-xs font-bold text-terracotta-500 uppercase tracking-wider">Why CocoMylo</p>
+                <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-ink-900 mt-1">
+                  Crafted with honesty, tested by our own pack.
+                </h2>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                ${storyPillars.map((pillar) => `
+                  <div class="tilt-scene">
+                    <div class="tilt-surface h-full bg-white rounded-[1.75rem] p-7 border border-hairline shadow-editorial">
+                      <span class="text-xs font-bold text-terracotta-500">${escapeHtml(pillar.eyebrow)}</span>
+                      <h3 class="font-editorial text-2xl font-bold text-ink-900 mt-2">${escapeHtml(pillar.title)}</h3>
+                      <p class="text-sm text-stone-600 mt-3 leading-relaxed">${escapeHtml(pillar.description)}</p>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- FEATURED PRODUCTS ("Our products") -->
+          <section class="py-12 sm:py-16 border-t border-hairline scroll-reveal">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                  <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-ink-900">Our products</h2>
+                  <p class="text-sm sm:text-base text-stone-600 mt-2">
+                    Clean food for canines & felines. Tap Buy now to order on WhatsApp.
+                  </p>
+                </div>
+                <button type="button" onclick="navigateTo('products')"
+                        class="self-start sm:self-auto px-5 py-2.5 rounded-full bg-white border border-hairline hover:border-ink-900 text-xs sm:text-sm font-semibold text-ink-900 transition-colors">
+                  View all products →
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                ${featuredProducts.map((prod) => renderProductCardHtml(prod)).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- FROM OUR INSTAGRAM (@cocomylo) -->
+          <section class="py-12 sm:py-16 border-t border-hairline scroll-reveal">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                  <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-ink-900">From Our Instagram</h2>
+                  <a href="${escapeAttr(contact.instagramUrl)}" target="_blank" rel="noopener noreferrer"
+                     class="inline-block text-sm font-bold text-terracotta-500 hover:underline mt-1">
+                    ${escapeHtml(contact.instagramHandle)}
+                  </a>
+                </div>
+
+                <!-- Filter Pills -->
+                <div class="flex flex-wrap items-center gap-2">
+                  ${[
+                    { id: 'all', label: `All (${instagramPosts.length})` },
+                    { id: 'videos', label: `Videos (${instagramPosts.filter(p => isVideoFilename(p.mediaFilename)).length})` },
+                    { id: 'photos', label: `Photos (${instagramPosts.filter(p => !isVideoFilename(p.mediaFilename)).length})` }
+                  ].map((f) => `
+                    <button type="button" onclick="setIgFilter('${f.id}')"
+                            class="px-4 py-2 rounded-full text-xs font-semibold transition-colors ${
+                              igFilter === f.id ? 'bg-ink-900 text-white' : 'bg-white border border-hairline text-stone-700 hover:bg-parchment-200'
+                            }">
+                      ${f.label}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+                ${filteredIg.map((post) => {
+                  const isVid = isVideoFilename(post.mediaFilename);
+                  return `
+                    <div class="tilt-scene">
+                      <div onclick="openMediaLightbox('${escapeAttr(post.id)}')"
+                           role="button"
+                           tabindex="0"
+                           onkeydown="if(event.key==='Enter') openMediaLightbox('${escapeAttr(post.id)}')"
+                           class="tilt-surface group cursor-pointer bg-white rounded-3xl overflow-hidden border border-hairline shadow-editorial">
+                        <div class="relative aspect-[4/5] overflow-hidden bg-parchment-200">
+                          ${renderMediaElement(post.mediaFilename, post.caption, 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500', { autoplay: false })}
+                          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+
+                          ${isVid ? `
+                            <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 text-ink-900 flex items-center justify-center shadow-sm">
+                              <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
+                            </span>
+                          ` : ''}
+
+                          <div class="absolute bottom-3 left-3 right-3 text-white">
+                            <p class="text-xs font-semibold line-clamp-2 leading-snug">${escapeHtml(post.caption)}</p>
+                            <p class="text-[10px] text-white/75 mt-1">${escapeHtml(post.likes || '')} · ${escapeHtml(post.date || '')}</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderProductCardHtml(prod) {
+      return `
+        <div class="tilt-scene">
+          <article class="tilt-surface h-full flex flex-col bg-white rounded-[1.85rem] overflow-hidden border border-hairline shadow-editorial">
+            <div class="relative aspect-[4/3] overflow-hidden bg-parchment-200">
+              ${renderMediaElement(prod.mediaFilename, prod.name, 'w-full h-full object-cover', { autoplay: true })}
+              <span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-white/92 backdrop-blur-sm text-ink-900 text-xs font-bold shadow-sm">
+                ${escapeHtml(prod.price)}
+              </span>
+            </div>
+
+            <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-terracotta-500">${escapeHtml(prod.audience)}</span>
+                  <span class="text-[11px] font-medium text-stone-400">${escapeHtml(prod.weight)}</span>
+                </div>
+                <h3 class="font-editorial text-2xl font-bold text-ink-900 mt-1.5">${escapeHtml(prod.name)}</h3>
+                <p class="text-xs font-semibold text-terracotta-600 mt-1">${escapeHtml(prod.tagline)}</p>
+                <p class="text-sm text-stone-600 mt-3 leading-relaxed">${escapeHtml(prod.description)}</p>
+              </div>
+
+              <div class="pt-6">
+                <button type="button" onclick="openProductOrderModal('${escapeAttr(prod.id)}')"
+                        class="w-full py-3.5 px-6 rounded-full bg-ink-900 hover:bg-ink-800 text-white text-sm font-semibold shadow-pill transition-all">
+                  Buy now
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      `;
+    }
+
+    /**
+     * -----------------------------------------------------------------------
+     * 9. PAGE 2: PRODUCTS CATALOG VIEW
+     * -----------------------------------------------------------------------
+     */
+    function setProductCategory(cat) {
+      productCategory = cat;
+      renderCurrentPage();
+    }
+
+    function setProductSearch(val) {
+      productSearch = val;
+      renderCurrentPage();
+    }
+
+    function renderProductsView() {
+      const { products, contact } = state;
+      const categories = ['All', ...Array.from(new Set(products.map((p) => p.category)))];
+
+      const visibleProducts = products.filter((p) => {
+        const matchCat = productCategory === 'All' || p.category === productCategory;
+        const q = productSearch.trim().toLowerCase();
+        const matchQuery =
+          !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q) ||
+          (p.ingredients || []).some((ing) => ing.toLowerCase().includes(q));
+        return matchCat && matchQuery;
+      });
+
+      return `
+        <div class="view-enter py-12 sm:py-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-10">
+              <p class="text-xs font-bold text-terracotta-500 uppercase tracking-wider">Small-Batch Kitchen</p>
+              <h1 class="font-editorial text-4xl sm:text-5xl font-bold text-ink-900 mt-1">Our products</h1>
+              <p class="text-base text-stone-600 mt-3">
+                Clean food for canines & felines. Filter by recipe and tap Buy now to order directly via WhatsApp, Instagram DM, or Email.
+              </p>
+            </div>
+
+            <!-- Filter Bar & Search -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 mb-8 border-b border-hairline">
+              <div class="flex flex-wrap gap-2">
+                ${categories.map((cat) => `
+                  <button type="button" onclick="setProductCategory('${escapeAttr(cat)}')"
+                          class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors ${
+                            productCategory === cat ? 'bg-ink-900 text-white' : 'bg-white border border-hairline text-stone-700 hover:bg-parchment-200'
+                          }">
+                    ${escapeHtml(cat)}
+                  </button>
+                `).join('')}
+              </div>
+
+              <div class="relative w-full md:w-72">
+                <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input type="text"
+                       value="${escapeAttr(productSearch)}"
+                       oninput="setProductSearch(this.value)"
+                       placeholder="Search ingredients or treats..."
+                       class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-hairline text-sm focus:outline-none focus:border-ink-900" />
+              </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+              ${visibleProducts.map((prod) => `
+                <div class="tilt-scene">
+                  <article class="tilt-surface h-full flex flex-col bg-white rounded-[1.85rem] overflow-hidden border border-hairline shadow-editorial">
+                    <div class="relative aspect-[4/3] overflow-hidden bg-parchment-200">
+                      ${renderMediaElement(prod.mediaFilename, prod.name, 'w-full h-full object-cover', { autoplay: true })}
+                      <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-ink-900/85 text-white text-[11px] font-semibold">
+                        ${escapeHtml(prod.category)}
+                      </span>
+                      <span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-white/95 text-ink-900 text-xs font-bold shadow-sm">
+                        ${escapeHtml(prod.price)}
+                      </span>
+                    </div>
+
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                      <div>
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="text-xs font-bold text-terracotta-500">${escapeHtml(prod.audience)}</span>
+                          <span class="text-[11px] text-stone-400">${escapeHtml(prod.weight)}</span>
+                        </div>
+                        <h2 class="font-editorial text-2xl font-bold text-ink-900 mt-1">${escapeHtml(prod.name)}</h2>
+                        <p class="text-xs font-semibold text-terracotta-600 mt-1">${escapeHtml(prod.tagline)}</p>
+                        <p class="text-sm text-stone-600 mt-3 leading-relaxed">${escapeHtml(prod.description)}</p>
+
+                        ${prod.ingredients && prod.ingredients.length ? `
+                          <div class="mt-4 pt-4 border-t border-hairline">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400 mb-2">Clean Ingredients</p>
+                            <div class="flex flex-wrap gap-1.5">
+                              ${prod.ingredients.map((ing) => `
+                                <span class="px-2.5 py-1 rounded-full bg-parchment-100 border border-hairline text-[11px] font-medium text-stone-700">
+                                  ${escapeHtml(ing)}
+                                </span>
+                              `).join('')}
+                            </div>
+                          </div>
+                        ` : ''}
+                      </div>
+
+                      <div class="pt-6 space-y-2">
+                        <button type="button" onclick="openProductOrderModal('${escapeAttr(prod.id)}')"
+                                class="w-full py-3.5 px-6 rounded-full bg-ink-900 hover:bg-ink-800 text-white text-sm font-semibold shadow-pill transition-all">
+                          Buy now
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Or Reach Us Banner -->
+            <div class="mt-16 rounded-[2rem] bg-parchment-200 border border-hairline p-8 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div>
+                <h3 class="font-editorial text-2xl font-bold text-ink-900">Need custom pack recommendations?</h3>
+                <p class="text-sm text-stone-600 mt-1">Message us directly with your pet's age, breed, and dietary preferences.</p>
+              </div>
+              <div class="flex flex-wrap gap-2.5">
+                <a href="${escapeAttr(buildWhatsAppUrl())}" target="_blank" rel="noopener noreferrer"
+                   class="px-5 py-3 rounded-full bg-ink-900 text-white text-xs sm:text-sm font-semibold">
+                  Order on WhatsApp
+                </a>
+                <a href="${escapeAttr(contact.instagramUrl)}" target="_blank" rel="noopener noreferrer"
+                   class="px-5 py-3 rounded-full bg-white border border-hairline text-ink-900 text-xs sm:text-sm font-semibold">
+                  Instagram DM
+                </a>
+                <a href="mailto:${escapeAttr(contact.email)}"
+                   class="px-5 py-3 rounded-full bg-white border border-hairline text-ink-900 text-xs sm:text-sm font-semibold">
+                  Email Us
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * -----------------------------------------------------------------------
+     * 10. PAGE 3: REVIEWS & TESTIMONIALS VIEW
+     * -----------------------------------------------------------------------
+     */
+    function handleReviewSubmit(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const author = fd.get('author').toString().trim();
+      const petName = fd.get('petName').toString().trim();
+      const rating = Math.min(5, Math.max(1, parseInt(fd.get('rating'), 10) || 5));
+      const comment = fd.get('comment').toString().trim();
+
+      if (!author || !comment) return;
+
+      state.reviews.unshift({
+        id: 'rev-' + Date.now(),
+        author,
+        petName: petName || 'Happy Pet Parent',
+        rating,
+        comment,
+        date: 'Just now'
+      });
+      saveCmsState();
+      showToast('Thank you! Your pet review has been published.', 'success');
+      renderCurrentPage();
+    }
+
+    function renderReviewsView() {
+      const { reviews } = state;
+      const avg = reviews.length
+        ? (reviews.reduce((acc, r) => acc + (r.rating || 5), 0) / reviews.length).toFixed(1)
+        : '5.0';
+
+      return `
+        <div class="view-enter py-12 sm:py-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+              <div class="max-w-2xl">
+                <p class="text-xs font-bold text-terracotta-500 uppercase tracking-wider">Pet Parent Love</p>
+                <h1 class="font-editorial text-4xl sm:text-5xl font-bold text-ink-900 mt-1">Pack Reviews</h1>
+                <p class="text-base text-stone-600 mt-3">
+                  Real stories from dogs, cats, and their humans across India who switched to clean, single-ingredient treats.
+                </p>
+              </div>
+
+              <div class="bg-white border border-hairline rounded-3xl px-6 py-4 shadow-editorial flex items-center gap-4">
+                <div class="font-editorial text-3xl font-bold text-ink-900">${avg}</div>
+                <div>
+                  <div class="flex items-center gap-1 text-amber-500">
+                    ${Array(5).fill('<i data-lucide="star" class="w-4 h-4 fill-current"></i>').join('')}
+                  </div>
+                  <p class="text-xs text-stone-500 mt-0.5">Based on ${reviews.length} verified reviews</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Reviews Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+              ${reviews.map((rev) => `
+                <div class="tilt-scene">
+                  <div class="tilt-surface h-full bg-white rounded-[1.85rem] p-7 border border-hairline shadow-editorial flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-center justify-between gap-2 mb-4">
+                        <div class="flex items-center gap-1 text-amber-500">
+                          ${Array(rev.rating || 5).fill('<i data-lucide="star" class="w-4 h-4 fill-current"></i>').join('')}
+                        </div>
+                        <span class="text-[11px] font-medium text-stone-400">${escapeHtml(rev.date || '')}</span>
+                      </div>
+                      <p class="text-sm sm:text-base text-ink-800 leading-relaxed">“${escapeHtml(rev.comment)}”</p>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-hairline">
+                      <p class="text-sm font-bold text-ink-900">${escapeHtml(rev.author)}</p>
+                      <p class="text-xs font-semibold text-terracotta-500 mt-0.5">${escapeHtml(rev.petName)}</p>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Submit a Review Card -->
+            <div class="max-w-2xl mx-auto bg-white rounded-[2rem] p-8 sm:p-10 border border-hairline shadow-editorial">
+              <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-ink-900">Share Your Pet's Story</h2>
+              <p class="text-sm text-stone-500 mt-1">Tried CocoMylo treats? Tell other pet parents how your companion liked them.</p>
+
+              <form onsubmit="handleReviewSubmit(event)" class="mt-6 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold text-stone-700 mb-1">Your Name *</label>
+                    <input type="text" name="author" required placeholder="e.g., Aarav Mehta"
+                           class="w-full px-4 py-3 rounded-2xl bg-parchment-50 border border-hairline text-sm focus:outline-none focus:border-ink-900" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-stone-700 mb-1">Pet Name & Breed</label>
+                    <input type="text" name="petName" placeholder="e.g., Leo · 2y Labrador"
+                           class="w-full px-4 py-3 rounded-2xl bg-parchment-50 border border-hairline text-sm focus:outline-none focus:border-ink-900" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-stone-700 mb-1">Rating</label>
+                  <select name="rating" class="w-full px-4 py-3 rounded-2xl bg-parchment-50 border border-hairline text-sm focus:outline-none focus:border-ink-900">
+                    <option value="5">★★★★★ (5/5 — Loved it!)</option>
+                    <option value="4">★★★★☆ (4/5 — Great)</option>
+                    <option value="3">★★★☆☆ (3/5 — Good)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-stone-700 mb-1">Your Review *</label>
+                  <textarea name="comment" required rows="3" placeholder="Tell us about your pet's reaction..."
+                            class="w-full px-4 py-3 rounded-2xl bg-parchment-50 border border-hairline text-sm focus:outline-none focus:border-ink-900"></textarea>
+                </div>
+
+                <button type="submit" class="px-7 py-3.5 rounded-full bg-ink-900 hover:bg-ink-800 text-white text-sm font-semibold shadow-pill transition-colors">
+                  Post Review
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * -----------------------------------------------------------------------
+     * 11. PAGE 4: HELP DESK / QUERIES VIEW
+     * -----------------------------------------------------------------------
+     */
+    function toggleFaqItem(idx) {
+      const ans = document.getElementById(`faq-ans-${idx}`);
+      const icon = document.getElementById(`faq-ico-${idx}`);
+      if (!ans) return;
+      const isHidden = ans.classList.contains('hidden');
+      ans.classList.toggle('hidden');
+      if (icon) {
+        icon.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+      }
+    }
+
+    function copyEmailToClipboard() {
+      const email = state.contact.email || 'hello@cocomylo.com';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(() => {
+          showToast(`Copied ${email} to clipboard`, 'success');
+        }).catch(() => showToast(email, 'info'));
+      } else {
+        showToast(email, 'info');
+      }
+    }
+
+    function handleHelpdeskSubmit(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const name = fd.get('name').toString().trim();
+      const email = fd.get('email').toString().trim();
+      const petInfo = fd.get('petInfo').toString().trim();
+      const topic = fd.get('topic').toString().trim();
+      const message = fd.get('message').toString().trim();
+
+      if (!name || !email || !message) return;
+
+      const now = new Date();
+      const stamp = now.toISOString().slice(0, 16).replace('T', ' ');
+
+      state.queries.unshift({
+        name,
+        email,
+        petInfo,
+        topic,
+        message,
+        createdAt: stamp
+      });
+      saveCmsState();
+      e.target.reset();
+      showToast('Query received! Our pack team will reply shortly.', 'success');
+    }
+
+    function renderHelpDeskView() {
+      const { faqs, contact } = state;
+
+      return `
+        <div class="view-enter py-12 sm:py-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-12">
+              <p class="text-xs font-bold text-terracotta-500 uppercase tracking-wider">Support & Orders</p>
+              <h1 class="font-editorial text-4xl sm:text-5xl font-bold text-ink-900 mt-1">Help Desk & Queries</h1>
+              <p class="text-base text-stone-600 mt-3">
+                Have a question about ingredients, feeding portions, or custom orders? Reach us directly or send a query below.
+              </p>
+            </div>
+
+            <!-- Direct Channels Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-14">
+              <a href="${escapeAttr(buildWhatsAppUrl())}" target="_blank" rel="noopener noreferrer"
+                 class="bg-white rounded-3xl p-6 border border-hairline shadow-editorial hover:border-ink-900 transition-colors">
+                <div class="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-3">
+                  <i data-lucide="message-circle" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-editorial text-lg font-bold text-ink-900">WhatsApp Order</h3>
+                <p class="text-xs text-stone-500 mt-1">${escapeHtml(contact.whatsappDisplay)}</p>
+              </a>
+
+              <a href="${escapeAttr(contact.instagramUrl)}" target="_blank" rel="noopener noreferrer"
+                 class="bg-white rounded-3xl p-6 border border-hairline shadow-editorial hover:border-ink-900 transition-colors">
+                <div class="w-10 h-10 rounded-2xl bg-terracotta-50 text-terracotta-600 flex items-center justify-center mb-3">
+                  <i data-lucide="instagram" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-editorial text-lg font-bold text-ink-900">Instagram DM</h3>
+                <p class="text-xs text-stone-500 mt-1">${escapeHtml(contact.instagramHandle)}</p>
+              </a>
+
+              <a href="${escapeAttr(contact.facebookUrl)}" target="_blank" rel="noopener noreferrer"
+                 class="bg-white rounded-3xl p-6 border border-hairline shadow-editorial hover:border-ink-900 transition-colors">
+                <div class="w-10 h-10 rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center mb-3">
+                  <i data-lucide="facebook" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-editorial text-lg font-bold text-ink-900">Facebook Page</h3>
+                <p class="text-xs text-stone-500 mt-1">CocoMylo Official</p>
+              </a>
+
+              <button type="button" onclick="copyEmailToClipboard()"
+                      class="text-left bg-white rounded-3xl p-6 border border-hairline shadow-editorial hover:border-ink-900 transition-colors">
+                <div class="w-10 h-10 rounded-2xl bg-parchment-200 text-ink-900 flex items-center justify-center mb-3">
+                  <i data-lucide="mail" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-editorial text-lg font-bold text-ink-900">Email Support</h3>
+                <p class="text-xs text-stone-500 mt-1">${escapeHtml(contact.email)} (tap to copy)</p>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+              <!-- FAQ Accordion -->
+              <div class="lg:col-span-6 space-y-3">
+                <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-ink-900 mb-4">Frequently Asked Questions</h2>
+                ${faqs.map((faq, idx) => `
+                  <div class="bg-white rounded-2xl border border-hairline overflow-hidden">
+                    <button type="button" onclick="toggleFaqItem(${idx})"
+                            class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm text-ink-900 hover:bg-parchment-50">
+                      <span>${escapeHtml(faq.question)}</span>
+                      <i data-lucide="chevron-down" id="faq-ico-${idx}" class="w-4 h-4 text-stone-500 shrink-0 transition-transform"></i>
+                    </button>
+                    <div id="faq-ans-${idx}" class="hidden px-6 pb-5 text-sm text-stone-600 leading-relaxed border-t border-hairline/60 pt-3">
+                      ${escapeHtml(faq.answer)}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+
+              <!-- Query Form -->
+              <div class="lg:col-span-6 bg-white rounded-[2rem] p-8 border border-hairline shadow-editorial">
+                <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-ink-900">Send a Query</h2>
+                <p class="text-sm text-stone-500 mt-1">We typically respond within 2 hours.</p>
+
+                <form onsubmit="handleHelpdeskSubmit(event)" class="mt-6 space-y-4">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label class="block text-xs font-bold text-stone-700 mb-1">Your Name *</label>
+                      <input type="text" name="name" required placeholder="Full name"
+                             class="w-full px-4 py-3 rounded-2xl bg-parchment-50 border border-hairline text-sm focus:outline-none focus:border-ink-900" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold text-stone-700 mb-1">Email Address *</label>
+                      <input type="email" name="email" required placeholder="you@example.com"
+                             class="w-full px-4 py-3 rounded-2xl bg-parchment-50 border border-hairline text-sm focus:outline-none focus:border-ink-900" />
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label class="block text-xs font-bold text-stone-700 mb-1">Pet Details (Optional)</label>
+                      <input type="text" name="petInfo" placeholder="e.g., 4y Labrador"
+                             class="w-full px-4 py-3 rounded-2xl bg-parchment-50 border border-hairline text-sm focus:outline-none focus:border-ink-900" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold text-stone-700 mb-1">Topic</label>
+                      <select name="topic" class="w-full px-4 py-3 rounded-2xl bg-parchment-50 border border-hairline text-sm focus:outline-none focus:border-ink-900">
+                        <option>Order & Delivery</option>
+                        <option>Ingredients & Nutrition</option>
+                        <option>Bulk / Subscription Order</option>
+                        <option>Other Question</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-bold text-stone-700 mb-1">Message *</label>
+                    <textarea name="message" required rows="4" placeholder="How can we help you and your pet?"
+                              class="w-full px-4 py-3 rounded-2xl bg-parchment-50 border border-hairline text-sm focus:outline-none focus:border-ink-900"></textarea>
+                  </div>
+
+                  <button type="submit" class="px-7 py-3.5 rounded-full bg-ink-900 hover:bg-ink-800 text-white text-sm font-semibold shadow-pill transition-colors">
+                    Submit Query
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * -----------------------------------------------------------------------
+     * 12. MODALS: PRODUCT ORDER CONFIGURATOR & INSTAGRAM MEDIA LIGHTBOX
+     * -----------------------------------------------------------------------
+     */
+    function openProductOrderModal(productId) {
+      const prod = state.products.find((p) => p.id === productId);
+      if (!prod) return;
+      orderModalQty = 1;
+      renderProductOrderModalContent(prod);
+      const backdrop = document.getElementById('modal-backdrop');
+      if (backdrop) {
+        backdrop.classList.remove('hidden');
+        backdrop.classList.add('flex');
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function updateOrderQty(delta, productId) {
+      orderModalQty = Math.max(1, Math.min(20, orderModalQty + delta));
+      const prod = state.products.find((p) => p.id === productId);
+      if (prod) renderProductOrderModalContent(prod);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderProductOrderModalContent(prod) {
+      const body = document.getElementById('modal-body');
+      if (!body) return;
+      const orderMsg = `Hi CocoMylo! I'd like to order:\n• ${orderModalQty}× ${prod.name} (${prod.weight}) — ${prod.price} each\nPlease share payment & delivery details.`;
+      const waLink = buildWhatsAppUrl(orderMsg);
+      const mailLink = buildMailtoUrl(`CocoMylo Order: ${prod.name}`, orderMsg);
+
+      body.innerHTML = `
+        <div class="p-6 sm:p-8">
+          <div class="flex items-start justify-between gap-4 pb-5 border-b border-hairline">
+            <div>
+              <span class="text-xs font-bold text-terracotta-500">${escapeHtml(prod.audience)}</span>
+              <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-ink-900 mt-0.5">${escapeHtml(prod.name)}</h3>
+              <p class="text-xs text-stone-500 mt-0.5">${escapeHtml(prod.weight)} · ${escapeHtml(prod.price)} per pouch</p>
+            </div>
+            <button type="button" onclick="closeModal()" aria-label="Close modal"
+                    class="p-2 rounded-full bg-white border border-hairline text-stone-600 hover:text-ink-900">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="mt-5 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+            <div class="sm:col-span-5 aspect-square rounded-2xl overflow-hidden bg-parchment-200 border border-hairline">
+              ${renderMediaElement(prod.mediaFilename, prod.name, 'w-full h-full object-cover', { autoplay: true })}
+            </div>
+
+            <div class="sm:col-span-7 space-y-4">
+              <p class="text-sm text-stone-600 leading-relaxed">${escapeHtml(prod.description)}</p>
+
+              <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white border border-hairline">
+                <span class="text-xs font-bold text-stone-700">Quantity (Pouches)</span>
+                <div class="flex items-center gap-3">
+                  <button type="button" onclick="updateOrderQty(-1, '${escapeAttr(prod.id)}')"
+                          class="w-8 h-8 rounded-full bg-parchment-200 text-ink-900 font-bold hover:bg-parchment-300">−</button>
+                  <span class="text-sm font-bold w-5 text-center">${orderModalQty}</span>
+                  <button type="button" onclick="updateOrderQty(1, '${escapeAttr(prod.id)}')"
+                          class="w-8 h-8 rounded-full bg-parchment-200 text-ink-900 font-bold hover:bg-parchment-300">+</button>
+                </div>
+              </div>
+
+              <div class="space-y-2.5 pt-1">
+                <a href="${escapeAttr(waLink)}" target="_blank" rel="noopener noreferrer"
+                   class="w-full py-3.5 px-5 rounded-full bg-ink-900 hover:bg-ink-800 text-white text-sm font-semibold shadow-pill flex items-center justify-center gap-2">
+                  <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i>
+                  <span>Complete Order on WhatsApp</span>
+                </a>
+                <div class="grid grid-cols-2 gap-2">
+                  <a href="${escapeAttr(state.contact.instagramUrl)}" target="_blank" rel="noopener noreferrer"
+                     class="py-2.5 px-4 rounded-full bg-white border border-hairline hover:border-ink-900 text-ink-900 text-xs font-semibold text-center">
+                    Order via Instagram DM
+                  </a>
+                  <a href="${escapeAttr(mailLink)}"
+                     class="py-2.5 px-4 rounded-full bg-white border border-hairline hover:border-ink-900 text-ink-900 text-xs font-semibold text-center">
+                    Order via Email
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openMediaLightbox(itemId) {
+      const post = state.instagramPosts.find((p) => p.id === itemId) || state.instagramPosts[0];
+      if (!post) return;
+      const body = document.getElementById('modal-body');
+      if (!body) return;
+
+      body.innerHTML = `
+        <div class="p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-3 pb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-full bg-ink-900 text-parchment-100 flex items-center justify-center">
+                <i data-lucide="paw-print" class="w-4 h-4"></i>
+              </span>
+              <div>
+                <p class="text-xs font-bold text-ink-900">${escapeHtml(state.contact.instagramHandle)}</p>
+                <p class="text-[11px] text-stone-400">${escapeHtml(post.date || '')}</p>
+              </div>
+            </div>
+            <button type="button" onclick="closeModal()" aria-label="Close lightbox"
+                    class="p-2 rounded-full bg-white border border-hairline text-stone-600 hover:text-ink-900">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden bg-ink-950 max-h-[65vh] flex items-center justify-center">
+            ${renderMediaElement(post.mediaFilename, post.caption, 'w-full max-h-[65vh] object-contain', { autoplay: true, controls: true })}
+          </div>
+
+          <div class="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p class="text-sm text-ink-900 font-medium">${escapeHtml(post.caption)}</p>
+            <a href="${escapeAttr(state.contact.instagramUrl)}" target="_blank" rel="noopener noreferrer"
+               class="shrink-0 px-4 py-2 rounded-full bg-ink-900 text-white text-xs font-semibold">
+              View on Instagram
+            </a>
+          </div>
+        </div>
+      `;
+
+      const backdrop = document.getElementById('modal-backdrop');
+      if (backdrop) {
+        backdrop.classList.remove('hidden');
+        backdrop.classList.add('flex');
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeModal() {
+      const backdrop = document.getElementById('modal-backdrop');
+      const body = document.getElementById('modal-body');
+      if (backdrop) {
+        backdrop.classList.add('hidden');
+        backdrop.classList.remove('flex');
+      }
+      if (body) body.innerHTML = '';
+    }
+
+    /**
+     * -----------------------------------------------------------------------
+     * 13. PAGE 5: LOCKED-DOWN PASSWORD-PROTECTED ADMIN PANEL & CMS
+     * -----------------------------------------------------------------------
+     */
+    function switchAdminTab(tabId) {
+      adminTab = tabId;
+      renderCurrentPage();
+    }
+
+    function toggleAdminPasswordEye() {
+      const input = document.getElementById('admin-pw-input');
+      const eye = document.getElementById('admin-pw-eye');
+      if (!input) return;
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      if (eye) {
+        eye.setAttribute('data-lucide', show ? 'eye-off' : 'eye');
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    function verifyAndUnlockAdmin(rawInput) {
+      adminAuthRecord = getAdminAuthRecord();
+      const pw = (rawInput || '').trim();
+      if (!pw) return false;
+
+      const inputHash = sha256Hex(pw);
+      if (inputHash === adminAuthRecord.hash) {
+        isAdminLoggedIn = true;
+        try {
+          sessionStorage.setItem(AUTH_SESSION_KEY, adminAuthRecord.hash);
+        } catch (_) {}
+        syncGlobalChrome();
+        showToast('Signed in to CocoMylo Admin CMS', 'success');
+        navigateTo('admin');
+        return true;
+      }
+      return false;
+    }
+
+    function handleAdminLoginSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('admin-pw-input');
+      const errEl = document.getElementById('admin-login-error');
+      const ok = verifyAndUnlockAdmin(input ? input.value : '');
+      if (!ok && errEl) {
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function handleAdminSignOut() {
+      isAdminLoggedIn = false;
+      try {
+        sessionStorage.removeItem(AUTH_SESSION_KEY);
+      } catch (_) {}
+      syncGlobalChrome();
+      showToast('Signed out of Admin CMS', 'info');
+      navigateTo('admin');
+    }
+
+    function renderAdminView() {
+      if (!isAdminLoggedIn) {
+        return `
+          <div class="view-enter py-16 sm:py-24 px-4">
+            <div class="max-w-md mx-auto bg-white rounded-[2rem] p-8 sm:p-10 border border-hairline shadow-elevated">
+              <div class="w-11 h-11 rounded-2xl bg-ink-900 text-parchment-100 flex items-center justify-center mb-5">
+                <i data-lucide="lock" class="w-5 h-5"></i>
+              </div>
+              <h1 class="font-editorial text-3xl font-bold text-ink-900">CocoMylo Admin</h1>
+              <p class="text-sm text-stone-500 mt-1.5">
+                Authorized access only. Enter your administrator password to manage storefront content.
+              </p>
+
+              <form onsubmit="handleAdminLoginSubmit(event)" class="mt-6 space-y-4">
+                <div>
+                  <label for="admin-pw-input" class="block text-xs font-bold text-stone-700 mb-1.5">Password</label>
+                  <div class="relative">
+                    <input type="password"
+                           id="admin-pw-input"
+                           required
+                           autocomplete="current-password"
+                           placeholder="Enter admin password"
+                           class="w-full pl-4 pr-12 py-3.5 rounded-2xl bg-parchment-50 border border-hairline text-sm focus:outline-none focus:border-ink-900" />
+                    <button type="button"
+                            onclick="toggleAdminPasswordEye()"
+                            aria-label="Show or hide password"
+                            class="absolute right-3.5 top-1/2 -translate-y-1/2 p-1.5 text-stone-500 hover:text-ink-900">
+                      <i data-lucide="eye" id="admin-pw-eye" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                  <p id="admin-login-error" class="hidden text-xs font-semibold text-rose-600 mt-2">
+                    Incorrect password.
+                  </p>
+                </div>
+
+                <button type="submit"
+                        class="w-full py-3.5 px-6 rounded-full bg-ink-900 hover:bg-ink-800 text-white font-semibold text-sm shadow-pill transition-colors">
+                  Sign In
+                </button>
+              </form>
+
+              <div class="mt-6 pt-4 border-t border-hairline text-center">
+                <button type="button"
+                        onclick="navigateTo('home')"
+                        class="text-xs font-semibold text-stone-500 hover:text-ink-900 transition-colors">
+                  ← Back to Storefront
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="view-enter py-10 sm:py-14">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-8 border-b border-hairline">
+              <div>
+                <span class="text-xs font-bold text-terracotta-500 uppercase tracking-wider">Authenticated Session</span>
+                <h1 class="font-editorial text-3xl sm:text-4xl font-bold text-ink-900 mt-0.5">CocoMylo Admin CMS</h1>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button type="button" onclick="openRealFilesPicker()" class="px-4 py-2.5 rounded-full bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-semibold">
+                  Load Local Files
+                </button>
+                <button type="button" onclick="exportCmsJsonBackup()" class="px-4 py-2.5 rounded-full bg-white border border-hairline hover:border-ink-900 text-xs font-semibold text-ink-900">
+                  Export Backup
+                </button>
+                <button type="button" onclick="resetAllCmsState()" class="px-4 py-2.5 rounded-full bg-white border border-hairline hover:bg-rose-50 hover:text-rose-600 text-xs font-semibold text-stone-600">
+                  Reset Content
+                </button>
+                <button type="button" onclick="handleAdminSignOut()" class="px-4 py-2.5 rounded-full bg-ink-900 text-white text-xs font-semibold">
+                  Sign Out
+                </button>
+              </div>
+            </div>
+
+            <!-- Admin Tabs -->
+            <div class="flex flex-wrap gap-2 mb-8">
+              ${[
+                { id: 'media', label: `Media Vault (${getLoadedRealFilesCount()}/10)` },
+                { id: 'copy', label: 'Hero & Story Copy' },
+                { id: 'products', label: 'Products' },
+                { id: 'instagram', label: 'Instagram Feed' },
+                { id: 'reviews', label: 'Reviews & FAQs' },
+                { id: 'links', label: `Links, Inbox & Security (${state.queries.length})` }
+              ].map((t) => `
+                <button type="button" onclick="switchAdminTab('${t.id}')"
+                        class="px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-colors ${
+                          adminTab === t.id ? 'bg-ink-900 text-white' : 'bg-white border border-hairline text-stone-700 hover:bg-parchment-200'
+                        }">
+                  ${t.label}
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="bg-white rounded-[2rem] p-6 sm:p-9 border border-hairline shadow-editorial">
+              ${renderAdminTabPanel()}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminTabPanel() {
+      if (adminTab === 'media') {
+        return `
+          <div class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-hairline">
+              <div>
+                <h2 class="font-editorial text-2xl font-bold text-ink-900">Real Pack Media Vault (IndexedDB)</h2>
+                <p class="text-xs sm:text-sm text-stone-500 mt-1">
+                  Bind your 10 authentic .jpg & .mp4 files once to store them persistently in your browser, or replace individual slots below.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="openRealFilesPicker()" class="px-5 py-2.5 rounded-full bg-ink-900 text-white text-xs font-semibold">
+                  Select Multiple Files
+                </button>
+                <button type="button" onclick="openRealFolderPicker()" class="px-5 py-2.5 rounded-full bg-parchment-200 text-ink-900 text-xs font-semibold">
+                  Select Folder
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+              ${KNOWN_BRAND_FILES.map((item) => {
+                const isLoaded = Boolean(mediaBlobUrls[item.filename]);
+                return `
+                  <div class="rounded-2xl border border-hairline bg-parchment-50 overflow-hidden flex flex-col">
+                    <div class="aspect-square bg-parchment-200 relative overflow-hidden">
+                      ${renderMediaElement(item.filename, item.label, 'w-full h-full object-cover', { autoplay: false })}
+                      <span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                        isLoaded ? 'bg-emerald-600 text-white' : 'bg-white/90 text-stone-700'
+                      }">
+                        ${isLoaded ? 'Stored in Vault' : 'Relative ./'}
+                      </span>
+                    </div>
+                    <div class="p-3 flex-1 flex flex-col justify-between gap-2">
+                      <div>
+                        <p class="text-xs font-bold text-ink-900 break-all">${escapeHtml(item.filename)}</p>
+                        <p class="text-[11px] text-stone-500 mt-0.5">${escapeHtml(item.label)}</p>
+                      </div>
+                      <label class="cursor-pointer text-center px-3 py-1.5 rounded-full bg-white border border-hairline hover:border-ink-900 text-[11px] font-semibold text-ink-900">
+                        Replace File
+                        <input type="file" accept="image/*,video/mp4,video/webm" class="hidden"
+                               onchange="uploadSingleMediaForSlot(event, '${escapeAttr(item.filename)}')" />
+                      </label>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (adminTab === 'copy') {
+        const { hero, storyPillars } = state;
+        return `
+          <form onsubmit="saveCopyForm(event)" class="space-y-6">
+            <h2 class="font-editorial text-2xl font-bold text-ink-900">Hero & Brand Story Copy</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1">Hero Eyebrow</label>
+                <input type="text" name="eyebrow" value="${escapeAttr(hero.eyebrow)}" class="w-full px-4 py-2.5 rounded-xl bg-parchment-50 border border-hairline text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1">Hero Headline</label>
+                <input type="text" name="headline" value="${escapeAttr(hero.headline)}" class="w-full px-4 py-2.5 rounded-xl bg-parchment-50 border border-hairline text-sm" />
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-xs font-bold text-stone-700 mb-1">Hero Subheadline</label>
+                <textarea name="subheadline" rows="2" class="w-full px-4 py-2.5 rounded-xl bg-parchment-50 border border-hairline text-sm">${escapeHtml(hero.subheadline)}</textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1">Primary CTA</label>
+                <input type="text" name="primaryCta" value="${escapeAttr(hero.primaryCta)}" class="w-full px-4 py-2.5 rounded-xl bg-parchment-50 border border-hairline text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-stone-700 mb-1">Secondary CTA</label>
+                <input type="text" name="secondaryCta" value="${escapeAttr(hero.secondaryCta)}" class="w-full px-4 py-2.5 rounded-xl bg-parchment-50 border border-hairline text-sm" />
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-hairline space-y-4">
+              <h3 class="font-editorial text-xl font-bold text-ink-900">Brand Story Pillars</h3>
+              ${storyPillars.map((p, idx) => `
+                <div class="p-4 rounded-2xl bg-parchment-50 border border-hairline grid grid-cols-1 md:grid-cols-3 gap-3">
+                  <input type="text" name="pillar_eyebrow_${idx}" value="${escapeAttr(p.eyebrow)}" class="px-3 py-2 rounded-xl bg-white border border-hairline text-xs font-semibold" />
+                  <input type="text" name="pillar_title_${idx}" value="${escapeAttr(p.title)}" class="px-3 py-2 rounded-xl bg-white border border-hairline text-xs font-bold" />
+                  <input type="text" name="pillar_desc_${idx}" value="${escapeAttr(p.description)}" class="px-3 py-2 rounded-xl bg-white border border-hairline text-xs" />
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="flex justify-end">
+              <button type="submit" class="px-7 py-3 rounded-full bg-ink-900 text-white text-sm font-semibold">Save Copy Changes</button>
+            </div>
+          </form>
+        `;
+      }
+
+      if (adminTab === 'products') {
+        return `
+          <div class="space-y-6">
+            <div class="flex items-center justify-between">
+              <h2 class="font-editorial text-2xl font-bold text-ink-900">Manage Products (${state.products.length})</h2>
+              <button type="button" onclick="addNewProduct()" class="px-5 py-2.5 rounded-full bg-ink-900 text-white text-xs font-semibold">
+                + Add Product
+              </button>
+            </div>
+
+            <div class="space-y-4">
+              ${state.products.map((prod, idx) => `
+                <form onsubmit="saveProductItem(event, ${idx})" class="p-5 rounded-2xl bg-parchment-50 border border-hairline space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-terracotta-500">Product #${idx + 1}</span>
+                    <div class="flex items-center gap-1.5">
+                      <button type="button" onclick="moveProduct(${idx}, -1)" class="px-2.5 py-1 rounded-lg bg-white border border-hairline text-xs">↑</button>
+                      <button type="button" onclick="moveProduct(${idx}, 1)" class="px-2.5 py-1 rounded-lg bg-white border border-hairline text-xs">↓</button>
+                      <button type="button" onclick="deleteProduct(${idx})" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs font-semibold">Remove</button>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                    <input type="text" name="name" value="${escapeAttr(prod.name)}" placeholder="Product name" class="px-3 py-2 rounded-xl bg-white border border-hairline text-xs font-bold" />
+                    <input type="text" name="audience" value="${escapeAttr(prod.audience)}" placeholder="Audience" class="px-3 py-2 rounded-xl bg-white border border-hairline text-xs" />
+                    <input type="text" name="price" value="${escapeAttr(prod.price)}" placeholder="Price" class="px-3 py-2 rounded-xl bg-white border border-hairline text-xs font-semibold" />
+                    <input type="text" name="weight" value="${escapeAttr(prod.weight)}" placeholder="Weight" class="px-3 py-2 rounded-xl bg-white border border-hairline text-xs" />
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <input type="text" name="category" value="${escapeAttr(prod.category)}" placeholder="Category" class="px-3 py-2 rounded-xl bg-white border border-hairline text-xs" />
+                    <input type="text" name="tagline" value="${escapeAttr(prod.tagline)}" placeholder="Tagline" class="px-3 py-2 rounded-xl bg-white border border-hairline text-xs" />
+                    <input type="text" name="mediaFilename" value="${escapeAttr(prod.mediaFilename)}" placeholder="Media filename" class="px-3 py-2 rounded-xl bg-white border border-hairline text-xs" />
+                  </div>
+
+                  <textarea name="description" rows="2" class="w-full px-3 py-2 rounded-xl bg-white border border-hairline text-xs">${escapeHtml(prod.description)}</textarea>
+
+                  <div class="flex items-center justify-between">
+                    <label class="inline-flex items-center gap-2 text-xs font-semibold text-stone-700">
+                      <input type="checkbox" name="featured" ${prod.featured ? 'checked' : ''} />
+                      <span>Feature on Home Page</span>
+                    </label>
+                    <button type="submit" class="px-5 py-2 rounded-full bg-ink-900 text-white text-xs font-semibold">Save Product</button>
+                  </div>
+                </form>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (adminTab === 'instagram') {
+        return `
+          <div class="space-y-6">
+            <div class="flex items-center justify-between">
+              <h2 class="font-editorial text-2xl font-bold text-ink-900">Instagram Feed Posts (${state.instagramPosts.length})</h2>
+              <button type="button" onclick="addNewInstagramPost()" class="px-5 py-2.5 rounded-full bg-ink-900 text-white text-xs font-semibold">
+                + Add Post / Reel
+              </button>
+            </div>
+
+            <div class="space-y-3">
+              ${state.instagramPosts.map((post, idx) => `
+                <form onsubmit="saveInstagramItem(event, ${idx})" class="p-4 rounded-2xl bg-parchment-50 border border-hairline grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+                  <div class="md:col-span-4">
+                    <input type="text" name="caption" value="${escapeAttr(post.caption)}" placeholder="Caption" class="w-full px-3 py-2 rounded-xl bg-white border border-hairline text-xs font-medium" />
+                  </div>
+                  <div class="md:col-span-4">
+                    <input type="text" name="mediaFilename" value="${escapeAttr(post.mediaFilename)}" placeholder="Filename (.jpg or .mp4)" class="w-full px-3 py-2 rounded-xl bg-white border border-hairline text-xs" />
+                  </div>
+                  <div class="md:col-span-2">
+                    <input type="text" name="likes" value="${escapeAttr(post.likes || '')}" placeholder="Likes" class="w-full px-3 py-2 rounded-xl bg-white border border-hairline text-xs" />
+                  </div>
+                  <div class="md:col-span-2 flex items-center justify-end gap-1.5">
+                    <button type="button" onclick="moveInstagramPost(${idx}, -1)" class="px-2 py-1.5 rounded-lg bg-white border border-hairline text-xs">↑</button>
+                    <button type="button" onclick="moveInstagramPost(${idx}, 1)" class="px-2 py-1.5 rounded-lg bg-white border border-hairline text-xs">↓</button>
+                    <button type="submit" class="px-3 py-1.5 rounded-lg bg-ink-900 text-white text-xs font-semibold">Save</button>
+                    <button type="button" onclick="deleteInstagramPost(${idx})" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-xs">×</button>
+                  </div>
+                </form>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (adminTab === 'reviews') {
+        return `
+          <div class="space-y-8">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="font-editorial text-2xl font-bold text-ink-900">Customer Reviews (${state.reviews.length})</h2>
+                <button type="button" onclick="addNewReview()" class="px-4 py-2 rounded-full bg-ink-900 text-white text-xs font-semibold">+ Add Review</button>
+              </div>
+              ${state.reviews.map((rev, idx) => `
+                <form onsubmit="saveReviewItem(event, ${idx})" class="p-4 rounded-2xl bg-parchment-50 border border-hairline space-y-2.5">
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <input type="text" name="author" value="${escapeAttr(rev.author)}" class="px-3 py-2 rounded-xl bg-white border border-hairline text-xs font-bold" />
+                    <input type="text" name="petName" value="${escapeAttr(rev.petName)}" class="px-3 py-2 rounded-xl bg-white border border-hairline text-xs" />
+                    <input type="number" name="rating" min="1" max="5" value="${rev.rating || 5}" class="px-3 py-2 rounded-xl bg-white border border-hairline text-xs" />
+                  </div>
+                  <textarea name="comment" rows="2" class="w-full px-3 py-2 rounded-xl bg-white border border-hairline text-xs">${escapeHtml(rev.comment)}</textarea>
+                  <div class="flex justify-end gap-2">
+                    <button type="button" onclick="deleteReview(${idx})" class="px-3 py-1.5 rounded-full bg-rose-50 text-rose-600 text-xs font-semibold">Delete</button>
+                    <button type="submit" class="px-4 py-1.5 rounded-full bg-ink-900 text-white text-xs font-semibold">Save Review</button>
+                  </div>
+                </form>
+              `).join('')}
+            </div>
+
+            <div class="pt-6 border-t border-hairline space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="font-editorial text-2xl font-bold text-ink-900">Help Desk FAQs (${state.faqs.length})</h2>
+                <button type="button" onclick="addNewFaq()" class="px-4 py-2 rounded-full bg-ink-900 text-white text-xs font-semibold">+ Add FAQ</button>
+              </div>
+              ${state.faqs.map((faq, idx) => `
+                <form onsubmit="saveFaqItem(event, ${idx})" class="p-4 rounded-2xl bg-parchment-50 border border-hairline space-y-2.5">
+                  <input type="text" name="question" value="${escapeAttr(faq.question)}" class="w-full px-3 py-2 rounded-xl bg-white border border-hairline text-xs font-bold" />
+                  <textarea name="answer" rows="2" class="w-full px-3 py-2 rounded-xl bg-white border border-hairline text-xs">${escapeHtml(faq.answer)}</textarea>
+                  <div class="flex justify-end gap-2">
+                    <button type="button" onclick="deleteFaq(${idx})" class="px-3 py-1.5 rounded-full bg-rose-50 text-rose-600 text-xs font-semibold">Delete</button>
+                    <button type="submit" class="px-4 py-1.5 rounded-full bg-ink-900 text-white text-xs font-semibold">Save FAQ</button>
+                  </div>
+                </form>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (adminTab === 'links') {
+        const { contact, queries } = state;
+        return `
+          <div class="space-y-8">
+            <form onsubmit="saveLinksForm(event)" class="space-y-4">
+              <h2 class="font-editorial text-2xl font-bold text-ink-900">Social Links & Order Channels</h2>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-stone-700 mb-1">WhatsApp Number</label>
+                  <input type="text" name="whatsappNumber" value="${escapeAttr(contact.whatsappNumber)}" class="w-full px-4 py-2.5 rounded-xl bg-parchment-50 border border-hairline text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-stone-700 mb-1">WhatsApp Display</label>
+                  <input type="text" name="whatsappDisplay" value="${escapeAttr(contact.whatsappDisplay)}" class="w-full px-4 py-2.5 rounded-xl bg-parchment-50 border border-hairline text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-stone-700 mb-1">Instagram Handle</label>
+                  <input type="text" name="instagramHandle" value="${escapeAttr(contact.instagramHandle)}" class="w-full px-4 py-2.5 rounded-xl bg-parchment-50 border border-hairline text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-stone-700 mb-1">Instagram URL</label>
+                  <input type="url" name="instagramUrl" value="${escapeAttr(contact.instagramUrl)}" class="w-full px-4 py-2.5 rounded-xl bg-parchment-50 border border-hairline text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-stone-700 mb-1">Facebook URL</label>
+                  <input type="url" name="facebookUrl" value="${escapeAttr(contact.facebookUrl)}" class="w-full px-4 py-2.5 rounded-xl bg-parchment-50 border border-hairline text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-stone-700 mb-1">Email</label>
+                  <input type="email" name="email" value="${escapeAttr(contact.email)}" class="w-full px-4 py-2.5 rounded-xl bg-parchment-50 border border-hairline text-sm" />
+                </div>
+              </div>
+              <div class="flex justify-end">
+                <button type="submit" class="px-6 py-3 rounded-full bg-ink-900 text-white text-sm font-semibold">Save Links</button>
+              </div>
+            </form>
+
+            <form onsubmit="changeAdminPasswordForm(event)" class="pt-6 border-t border-hairline space-y-4">
+              <div>
+                <h3 class="font-editorial text-2xl font-bold text-ink-900">Security · Change Admin Password</h3>
+                <p class="text-xs text-stone-500 mt-0.5">Verify your current password before setting a new administrator password.</p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-stone-700 mb-1">Current Password *</label>
+                  <input type="password" name="currentPassword" required placeholder="Current password" class="w-full px-4 py-2.5 rounded-xl bg-parchment-50 border border-hairline text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-stone-700 mb-1">New Password *</label>
+                  <input type="password" name="newPassword" required minlength="6" placeholder="New password (min 6 chars)" class="w-full px-4 py-2.5 rounded-xl bg-parchment-50 border border-hairline text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-stone-700 mb-1">Confirm New Password *</label>
+                  <input type="password" name="confirmPassword" required minlength="6" placeholder="Repeat new password" class="w-full px-4 py-2.5 rounded-xl bg-parchment-50 border border-hairline text-sm" />
+                </div>
+              </div>
+              <div class="flex justify-end">
+                <button type="submit" class="px-6 py-3 rounded-full bg-terracotta-500 hover:bg-terracotta-600 text-white text-sm font-semibold">Update Password</button>
+              </div>
+            </form>
+
+            <div class="pt-6 border-t border-hairline">
+              <h3 class="font-editorial text-2xl font-bold text-ink-900 mb-4">Customer Queries Inbox (${queries.length})</h3>
+              <div class="space-y-3">
+                ${queries.map((q, idx) => `
+                  <div class="p-4 rounded-2xl bg-parchment-50 border border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                      <p class="text-sm font-bold text-ink-900">${escapeHtml(q.name)} <span class="text-xs font-normal text-stone-500">(${escapeHtml(q.email)})</span></p>
+                      <p class="text-xs text-stone-400">${escapeHtml(q.petInfo || '')} · ${escapeHtml(q.topic || '')} · ${escapeHtml(q.createdAt)}</p>
+                      <p class="text-sm text-ink-800 mt-1">${escapeHtml(q.message)}</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <a href="mailto:${escapeAttr(q.email)}" class="px-4 py-2 rounded-full bg-ink-900 text-white text-xs font-semibold">Reply</a>
+                      <button type="button" onclick="removeQuery(${idx})" class="px-3 py-2 rounded-full bg-rose-50 text-rose-600 text-xs font-semibold">Delete</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      return '';
+    }
+
+    /**
+     * -----------------------------------------------------------------------
+     * 14. ADMIN CMS MUTATION HANDLERS
+     * -----------------------------------------------------------------------
+     */
+    async function uploadSingleMediaForSlot(event, filename) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      await saveBlobToVault(filename, file);
+      showToast(`Updated ${filename}`, 'success');
+      renderCurrentPage();
+    }
+
+    function saveCopyForm(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.hero.eyebrow = fd.get('eyebrow').toString();
+      state.hero.headline = fd.get('headline').toString();
+      state.hero.subheadline = fd.get('subheadline').toString();
+      state.hero.primaryCta = fd.get('primaryCta').toString();
+      state.hero.secondaryCta = fd.get('secondaryCta').toString();
+      state.storyPillars = state.storyPillars.map((p, idx) => ({
+        eyebrow: fd.get(`pillar_eyebrow_${idx}`).toString(),
+        title: fd.get(`pillar_title_${idx}`).toString(),
+        description: fd.get(`pillar_desc_${idx}`).toString()
+      }));
+      saveCmsState();
+      showToast('Hero & Story copy saved', 'success');
+    }
+
+    function saveProductItem(e, idx) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const existing = state.products[idx];
+      if (!existing) return;
+      state.products[idx] = {
+        ...existing,
+        name: fd.get('name').toString().trim(),
+        audience: fd.get('audience').toString().trim(),
+        price: fd.get('price').toString().trim(),
+        weight: fd.get('weight').toString().trim(),
+        category: fd.get('category').toString().trim(),
+        tagline: fd.get('tagline').toString().trim(),
+        mediaFilename: fd.get('mediaFilename').toString().trim(),
+        description: fd.get('description').toString().trim(),
+        featured: fd.get('featured') === 'on'
+      };
+      saveCmsState();
+      showToast('Product updated', 'success');
+    }
+
+    function addNewProduct() {
+      state.products.push({
+        id: 'prod-' + Date.now(),
+        audience: 'For Dogs & Cats',
+        category: 'Chicken Jerky',
+        name: 'New Small-Batch Treat',
+        tagline: 'Human-grade · Single protein',
+        description: 'Slow-dehydrated clean protein reward crafted in small batches.',
+        price: '₹449',
+        weight: '100g Pouch',
+        ingredients: ['Human-Grade Chicken Breast'],
+        mediaFilename: 'hsjmza.jpg',
+        featured: true
+      });
+      saveCmsState();
+      renderCurrentPage();
+      showToast('New product added', 'success');
+    }
+
+    function moveProduct(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= state.products.length) return;
+      const tmp = state.products[idx];
+      state.products[idx] = state.products[target];
+      state.products[target] = tmp;
+      saveCmsState();
+      renderCurrentPage();
+    }
+
+    function deleteProduct(idx) {
+      state.products.splice(idx, 1);
+      saveCmsState();
+      renderCurrentPage();
+      showToast('Product removed', 'info');
+    }
+
+    function saveInstagramItem(e, idx) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const existing = state.instagramPosts[idx];
+      if (!existing) return;
+      state.instagramPosts[idx] = {
+        ...existing,
+        caption: fd.get('caption').toString().trim(),
+        mediaFilename: fd.get('mediaFilename').toString().trim(),
+        likes: fd.get('likes').toString().trim()
+      };
+      saveCmsState();
+      showToast('Instagram post updated', 'success');
+    }
+
+    function addNewInstagramPost() {
+      state.instagramPosts.unshift({
+        id: 'ig-' + Date.now(),
+        caption: 'New moment with Coco & Mylo',
+        mediaFilename: 'hsjmza.jpg',
+        likes: '1.0k',
+        date: 'Just now'
+      });
+      saveCmsState();
+      renderCurrentPage();
+      showToast('Instagram post added', 'success');
+    }
+
+    function moveInstagramPost(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= state.instagramPosts.length) return;
+      const tmp = state.instagramPosts[idx];
+      state.instagramPosts[idx] = state.instagramPosts[target];
+      state.instagramPosts[target] = tmp;
+      saveCmsState();
+      renderCurrentPage();
+    }
+
+    function deleteInstagramPost(idx) {
+      state.instagramPosts.splice(idx, 1);
+      saveCmsState();
+      renderCurrentPage();
+      showToast('Instagram post removed', 'info');
+    }
+
+    function saveReviewItem(e, idx) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const existing = state.reviews[idx];
+      if (!existing) return;
+      state.reviews[idx] = {
+        ...existing,
+        author: fd.get('author').toString().trim(),
+        petName: fd.get('petName').toString().trim(),
+        rating: Math.min(5, Math.max(1, parseInt(fd.get('rating'), 10) || 5)),
+        comment: fd.get('comment').toString().trim()
+      };
+      saveCmsState();
+      showToast('Review updated', 'success');
+    }
+
+    function addNewReview() {
+      state.reviews.unshift({
+        id: 'rev-' + Date.now(),
+        author: 'Happy Pet Parent',
+        petName: 'Buddy · Golden Retriever',
+        rating: 5,
+        comment: 'Clean ingredients and our pup loves every bite!',
+        date: 'Verified Buyer'
+      });
+      saveCmsState();
+      renderCurrentPage();
+    }
+
+    function deleteReview(idx) {
+      state.reviews.splice(idx, 1);
+      saveCmsState();
+      renderCurrentPage();
+    }
+
+    function saveFaqItem(e, idx) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.faqs[idx] = {
+        question: fd.get('question').toString().trim(),
+        answer: fd.get('answer').toString().trim()
+      };
+      saveCmsState();
+      showToast('FAQ updated', 'success');
+    }
+
+    function addNewFaq() {
+      state.faqs.push({
+        question: 'New Frequently Asked Question?',
+        answer: 'Detailed answer from the CocoMylo nutrition team.'
+      });
+      saveCmsState();
+      renderCurrentPage();
+    }
+
+    function deleteFaq(idx) {
+      state.faqs.splice(idx, 1);
+      saveCmsState();
+      renderCurrentPage();
+    }
+
+    function saveLinksForm(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.contact.whatsappNumber = fd.get('whatsappNumber').toString().trim();
+      state.contact.whatsappDisplay = fd.get('whatsappDisplay').toString().trim();
+      state.contact.instagramHandle = fd.get('instagramHandle').toString().trim();
+      state.contact.instagramUrl = fd.get('instagramUrl').toString().trim();
+      state.contact.facebookUrl = fd.get('facebookUrl').toString().trim();
+      state.contact.email = fd.get('email').toString().trim();
+      saveCmsState();
+      showToast('Links & contact channels saved', 'success');
+    }
+
+    function changeAdminPasswordForm(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const currentPw = fd.get('currentPassword').toString().trim();
+      const newPw = fd.get('newPassword').toString().trim();
+      const confirmPw = fd.get('confirmPassword').toString().trim();
+
+      adminAuthRecord = getAdminAuthRecord();
+      if (sha256Hex(currentPw) !== adminAuthRecord.hash) {
+        showToast('Current password is incorrect.', 'error');
+        return;
+      }
+      if (newPw.length < 6) {
+        showToast('New password must be at least 6 characters.', 'error');
+        return;
+      }
+      if (newPw !== confirmPw) {
+        showToast('New passwords do not match.', 'error');
+        return;
+      }
+
+      const newHash = sha256Hex(newPw);
+      adminAuthRecord = { hash: newHash, isCustom: true };
+      setAdminAuthRecord(adminAuthRecord);
+      try {
+        sessionStorage.setItem(AUTH_SESSION_KEY, newHash);
+      } catch (_) {}
+      e.target.reset();
+      showToast('Admin password updated successfully!', 'success');
+    }
+
+    function removeQuery(idx) {
+      state.queries.splice(idx, 1);
+      saveCmsState();
+      renderCurrentPage();
+      showToast('Query deleted', 'info');
+    }
+
+    function exportCmsJsonBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'cocomylo-cms-backup.json';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Exported cocomylo-cms-backup.json', 'success');
+    }
+
+    function resetAllCmsState() {
+      state = JSON.parse(JSON.stringify(DEFAULT_CMS_STATE));
+      saveCmsState();
+      renderCurrentPage();
+      showToast('Storefront content restored to defaults', 'info');
+    }
+
+    /**
+     * -----------------------------------------------------------------------
+     * 15. INITIALIZATION
+     * -----------------------------------------------------------------------
+     */
+    (async function bootApp() {
+      await hydrateVaultFromDb();
+      const hashRoute = (window.location.hash || '').replace(/^#/, '').toLowerCase();
+      if (['home', 'products', 'reviews', 'helpdesk', 'admin'].includes(hashRoute)) {
+        currentRoute = hashRoute;
+      }
+      syncGlobalChrome();
+      renderCurrentPage();
+    })();
+  </script>
+</body>
+</html>
