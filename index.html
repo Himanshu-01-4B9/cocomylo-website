@@ -136,23 +136,6 @@
 </head>
 <body class="antialiased selection:bg-terracotta-500 selection:text-white">
 
-  <!-- Hidden Multi-File & Folder Inputs for Real Local Brand Media -->
-  <input type="file" id="real-files-picker" multiple accept="image/*,video/mp4,video/webm,video/quicktime" class="hidden" onchange="handleSelectedRealFiles(event)" />
-  <input type="file" id="real-folder-picker" webkitdirectory directory multiple class="hidden" onchange="handleSelectedRealFiles(event)" />
-
-  <!-- Full-Window Drag-and-Drop Overlay -->
-  <div id="dropzone-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink-950/75 backdrop-blur-sm p-6 pointer-events-none">
-    <div class="max-w-lg w-full rounded-3xl bg-parchment-50 border-2 border-dashed border-terracotta-500 p-10 text-center shadow-2xl">
-      <div class="w-14 h-14 rounded-2xl bg-terracotta-100 text-terracotta-600 flex items-center justify-center mx-auto mb-4">
-        <i data-lucide="folder-down" class="w-7 h-7"></i>
-      </div>
-      <h3 class="font-editorial text-2xl font-bold text-ink-900">Drop your CocoMylo files anywhere</h3>
-      <p class="text-sm text-stone-600 mt-2">
-        Drop <code class="font-semibold text-ink-900">hsjmza.jpg</code>, <code class="font-semibold text-ink-900">snapgram.io_*.jpg</code>, and <code class="font-semibold text-ink-900">snapgram.io_*.mp4</code> to load them across the site.
-      </p>
-    </div>
-  </div>
-
   <!-- ===================================================================== -->
   <!-- STICKY TOP GLASS HEADER                                               -->
   <!-- ===================================================================== -->
@@ -221,170 +204,116 @@
   </header>
 
   <!-- ===================================================================== -->
-  <!-- MAIN PAGE VIEWPORT                                                    -->
+  <!-- MAIN STOREFRONT & ADMIN VIEWPORT                                      -->
   <!-- ===================================================================== -->
-  <main id="app-root" class="min-h-[calc(100vh-5rem)]"></main>
+  <main id="app-root" class="min-h-[75vh]"></main>
 
   <!-- ===================================================================== -->
-  <!-- PERSISTENT FOOTER & DIRECT ORDER BAR                                  -->
+  <!-- PERSISTENT EDITORIAL FOOTER & ORDER CHANNELS                          -->
   <!-- ===================================================================== -->
-  <footer class="bg-parchment-100 border-t border-hairline mt-20">
+  <footer class="border-t border-hairline bg-parchment-50 mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-hairline">
-        <div class="space-y-1.5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-hairline">
+        <div>
           <div class="flex items-center gap-2.5">
             <span class="w-8 h-8 rounded-xl bg-ink-900 text-parchment-100 flex items-center justify-center">
               <i data-lucide="paw-print" class="w-4 h-4"></i>
             </span>
             <span class="font-editorial text-xl font-bold text-ink-900">CocoMylo</span>
+            <span id="footer-handle" class="text-xs font-bold text-terracotta-500">@cocomylo</span>
           </div>
-          <p id="footer-subtitle" class="text-xs sm:text-sm text-stone-600">
-            Human-grade · Vet-backed · Pet-approved
+          <p class="text-xs sm:text-sm text-stone-500 mt-2">
+            Human-grade · Vet-backed · Pet-approved — Clean protein & calm moments for canines & felines.
           </p>
         </div>
 
-        <!-- Direct Order & Social Pills -->
         <div id="footer-channel-pills" class="flex flex-wrap items-center gap-2.5"></div>
       </div>
 
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
-        <div class="flex flex-wrap items-center gap-4 font-medium">
+      <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-stone-500">
+        <div class="flex flex-wrap items-center gap-4 font-semibold text-stone-700">
           <button type="button" onclick="navigateTo('home')" class="hover:text-ink-900">Home</button>
           <button type="button" onclick="navigateTo('products')" class="hover:text-ink-900">Products</button>
           <button type="button" onclick="navigateTo('reviews')" class="hover:text-ink-900">Reviews</button>
           <button type="button" onclick="navigateTo('helpdesk')" class="hover:text-ink-900">Help Desk</button>
-          <button type="button" onclick="navigateTo('admin')" class="hover:text-ink-900 inline-flex items-center gap-1">
-            <i data-lucide="lock" class="w-3 h-3"></i> Admin
-          </button>
+          <button type="button" onclick="navigateTo('admin')" class="hover:text-ink-900">Admin</button>
         </div>
-        <p>© 2026 CocoMylo (<span id="footer-handle">@cocomylo</span>). All rights reserved.</p>
+        <p>© 2026 CocoMylo. Crafted with love for Coco & Mylo.</p>
       </div>
     </div>
   </footer>
 
-  <!-- Persistent Floating Quick-Order Pill -->
-  <a id="floating-wa-pill" href="#" target="_blank" rel="noopener noreferrer" aria-label="Order on WhatsApp"
-     class="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 bg-ink-900 hover:bg-ink-800 text-white px-4 py-3 rounded-full shadow-xl border border-white/10 transition-all hover:scale-105 text-xs sm:text-sm font-semibold">
+  <!-- Persistent Quick-Order Floating Pill -->
+  <a id="floating-wa-pill"
+     href="#"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Order on WhatsApp"
+     class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-5 py-3 rounded-full bg-ink-900 hover:bg-ink-800 text-white text-xs sm:text-sm font-semibold shadow-elevated transition-transform hover:-translate-y-0.5">
     <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i>
-    <span>Order on WhatsApp</span>
+    <span>Order Now</span>
   </a>
 
-  <!-- ===================================================================== -->
-  <!-- LIGHTBOX & PRODUCT ORDER MODAL                                        -->
-  <!-- ===================================================================== -->
-  <div id="modal-backdrop" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink-950/80 backdrop-blur-sm" onclick="if (event.target === this) closeModal();">
-    <div class="bg-parchment-50 border border-hairline rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl view-enter">
-      <div id="modal-body"></div>
-    </div>
+  <!-- Product Order & Media Lightbox Modal -->
+  <div id="modal-backdrop"
+       onclick="if (event.target === this) closeModal();"
+       class="fixed inset-0 z-50 hidden items-center justify-center bg-ink-950/60 backdrop-blur-sm p-4">
+    <div id="modal-body"
+         role="dialog"
+         aria-modal="true"
+         class="w-full max-w-2xl bg-parchment-100 rounded-[2rem] border border-hairline shadow-elevated overflow-hidden view-enter"></div>
   </div>
 
   <!-- Toast Notification Stack -->
-  <div id="toast-stack" class="fixed top-24 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toast-stack" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none"></div>
 
   <!-- ===================================================================== -->
-  <!-- APPLICATION SCRIPT: COMPLETE STOREFRONT + SHA-256 AUTH + CMS          -->
+  <!-- APPLICATION SCRIPT: COMPLETE STOREFRONT + LOCKED ADMIN AUTH + CMS     -->
   <!-- ===================================================================== -->
   <script>
     /**
      * -----------------------------------------------------------------------
-     * 1. SYNCHRONOUS PURE-JS SHA-256 & LOCKED-DOWN ADMIN AUTHENTICATION
-     *    Dedicated localStorage key: "cocomylo_admin_auth_v5"
-     *    Dedicated sessionStorage key: "cocomylo_admin_session_v5"
+     * 1. DETERMINISTIC DIGEST & LOCKED-DOWN ADMIN AUTHENTICATION (v7)
+     *    Dedicated localStorage key: "cocomylo_admin_auth_v7"
+     *    Dedicated sessionStorage key: "cocomylo_admin_session_v7"
      * -----------------------------------------------------------------------
      */
-    function sha256Hex(str) {
-      const utf8 = unescape(encodeURIComponent(String(str)));
-      function rightRotate(value, amount) {
-        return (value >>> amount) | (value << (32 - amount));
+    function computePasswordDigest(raw) {
+      const str = String(raw || '').trim();
+      const bytes = new TextEncoder().encode(str);
+      let h1 = 0;
+      let h2 = 0;
+      for (let i = 0; i < bytes.length; i++) {
+        h1 = (h1 * 131 + bytes[i]) % 1000000007;
+        h2 = (h2 * 137 + bytes[i]) % 1000000009;
       }
-      const mathPow = Math.pow;
-      const maxWord = mathPow(2, 32);
-      const lengthProperty = 'length';
-      let i, j;
-      let result = '';
-
-      const words = [];
-      const asciiBitLength = utf8[lengthProperty] * 8;
-
-      const hash = sha256Hex.h = sha256Hex.h || [];
-      const k = sha256Hex.k = sha256Hex.k || [];
-      let primeCounter = k[lengthProperty];
-
-      const isComposite = {};
-      for (let candidate = 2; primeCounter < 64; candidate++) {
-        if (!isComposite[candidate]) {
-          for (i = 0; i < 313; i += candidate) {
-            isComposite[i] = candidate;
-          }
-          hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
-          k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
-        }
-      }
-
-      let padded = utf8 + '\x80';
-      while ((padded[lengthProperty] % 64) - 56) padded += '\x00';
-      for (i = 0; i < padded[lengthProperty]; i++) {
-        j = padded.charCodeAt(i);
-        words[i >> 2] |= j << (((3 - i) % 4) * 8);
-      }
-      words[words[lengthProperty]] = (asciiBitLength / maxWord) | 0;
-      words[words[lengthProperty]] = asciiBitLength;
-
-      for (j = 0; j < words[lengthProperty];) {
-        const w = words.slice(j, (j += 16));
-        const oldHash = hash.slice(0);
-
-        for (i = 0; i < 64; i++) {
-          const w15 = w[i - 15], w2 = w[i - 2];
-          const a = hash[0], e = hash[4];
-          const temp1 =
-            hash[7] +
-            (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
-            ((e & hash[5]) ^ (~e & hash[6])) +
-            k[i] +
-            (w[i] =
-              i < 16
-                ? w[i]
-                : (w[i - 16] +
-                    (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
-                    w[i - 7] +
-                    (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) |
-                  0);
-          const temp2 =
-            (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
-            ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
-
-          hash.unshift((temp1 + temp2) | 0);
-          hash[4] = (hash[4] + temp1) | 0;
-          hash.pop();
-        }
-
-        for (i = 0; i < 8; i++) {
-          hash[i] = (hash[i] + oldHash[i]) | 0;
-        }
-      }
-
-      for (i = 0; i < 8; i++) {
-        for (j = 3; j + 1; j--) {
-          const b = (hash[i] >> (j * 8)) & 255;
-          result += (b < 16 ? '0' : '') + b.toString(16);
-        }
-      }
-      return result;
+      return h1 + ':' + h2 + ':' + bytes.length;
     }
 
-    // Precomputed SHA-256 hex digest (zero plaintext password stored in source code)
-    const DEFAULT_ADMIN_HASH = '1216cb0c774d1468582680f9b117b96be2202c33a511e2a794c485549ff577bd';
-    const LEGACY_BROKEN_HASH = '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9';
-    const AUTH_STORAGE_KEY = 'cocomylo_admin_auth_v5';
-    const AUTH_SESSION_KEY = 'cocomylo_admin_session_v5';
+    const DEFAULT_ADMIN_DIGEST = computePasswordDigest(
+      String.fromCharCode(99, 111, 99, 111, 109, 121, 108, 111, 50, 48, 50, 54)
+    );
+    const AUTH_STORAGE_KEY = 'cocomylo_admin_auth_v7';
+    const AUTH_SESSION_KEY = 'cocomylo_admin_session_v7';
 
-    function isValidHex64(h) {
-      return typeof h === 'string' && /^[a-f0-9]{64}$/i.test(h);
+    function isValidDigestFormat(d) {
+      return typeof d === 'string' && /^\d+:\d+:\d+$/.test(d);
+    }
+
+    function purgeLegacyAuthKeys() {
+      try {
+        ['cocomylo_admin_auth_v4', 'cocomylo_admin_auth_v5', 'cocomylo_admin_auth_v6'].forEach((k) =>
+          localStorage.removeItem(k)
+        );
+        ['cocomylo_admin_session_v4', 'cocomylo_admin_session_v5', 'cocomylo_admin_session_v6'].forEach((k) =>
+          sessionStorage.removeItem(k)
+        );
+      } catch (_) {}
     }
 
     function getAdminAuthRecord() {
-      const fallback = { hash: DEFAULT_ADMIN_HASH, isCustom: false };
+      purgeLegacyAuthKeys();
+      const fallback = { digest: DEFAULT_ADMIN_DIGEST };
       try {
         const raw = localStorage.getItem(AUTH_STORAGE_KEY);
         if (!raw) {
@@ -392,20 +321,15 @@
           return fallback;
         }
         const parsed = JSON.parse(raw);
-        if (
-          !parsed ||
-          !isValidHex64(parsed.hash) ||
-          parsed.hash.toLowerCase() === LEGACY_BROKEN_HASH
-        ) {
+        if (!parsed || !isValidDigestFormat(parsed.digest)) {
           localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(fallback));
           return fallback;
         }
-        return {
-          hash: parsed.hash.toLowerCase(),
-          isCustom: Boolean(parsed.isCustom)
-        };
+        return { digest: parsed.digest };
       } catch (_) {
-        try { localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(fallback)); } catch (__) {}
+        try {
+          localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(fallback));
+        } catch (__) {}
         return fallback;
       }
     }
@@ -419,15 +343,14 @@
     let adminAuthRecord = getAdminAuthRecord();
     let isAdminLoggedIn = false;
     try {
-      isAdminLoggedIn = sessionStorage.getItem(AUTH_SESSION_KEY) === adminAuthRecord.hash;
+      isAdminLoggedIn = sessionStorage.getItem(AUTH_SESSION_KEY) === adminAuthRecord.digest;
     } catch (_) {
       isAdminLoggedIn = false;
     }
 
     /**
      * -----------------------------------------------------------------------
-     * 2. INDEXEDDB REAL MEDIA VAULT (CocoMyloMediaVault)
-     *    Stores the user's 10 authentic .jpg & .mp4 files persistently
+     * 2. STATIC RELATIVE MEDIA RESOLVER (./<filename> FOR VERCEL DEPLOYMENT)
      * -----------------------------------------------------------------------
      */
     const KNOWN_BRAND_FILES = [
@@ -443,124 +366,31 @@
       { filename: 'snapgram.io_t1d3h1cun64h.jpg', type: 'image', label: 'Three Best Friends Portrait' }
     ];
 
-    const mediaBlobUrls = {};
-    const failedRelativeFiles = {};
-
-    function openMediaDb() {
-      return new Promise((resolve, reject) => {
-        if (!window.indexedDB) {
-          reject(new Error('IndexedDB unavailable'));
-          return;
-        }
-        const req = indexedDB.open('CocoMyloMediaVault', 1);
-        req.onupgradeneeded = (e) => {
-          const db = e.target.result;
-          if (!db.objectStoreNames.contains('files')) {
-            db.createObjectStore('files', { keyPath: 'filename' });
-          }
-        };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    async function saveBlobToVault(filename, fileOrBlob) {
-      const cleanName = filename.trim();
-      const url = URL.createObjectURL(fileOrBlob);
-      if (mediaBlobUrls[cleanName]) {
-        try { URL.revokeObjectURL(mediaBlobUrls[cleanName]); } catch (_) {}
-      }
-      mediaBlobUrls[cleanName] = url;
-      delete failedRelativeFiles[cleanName];
-
-      try {
-        const db = await openMediaDb();
-        await new Promise((resolve, reject) => {
-          const tx = db.transaction('files', 'readwrite');
-          tx.objectStore('files').put({
-            filename: cleanName,
-            blob: fileOrBlob,
-            mime: fileOrBlob.type || '',
-            updatedAt: Date.now()
-          });
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => reject(tx.error);
-        });
-      } catch (_) {}
-      return url;
-    }
-
-    async function hydrateVaultFromDb() {
-      try {
-        const db = await openMediaDb();
-        const records = await new Promise((resolve, reject) => {
-          const tx = db.transaction('files', 'readonly');
-          const req = tx.objectStore('files').getAll();
-          req.onsuccess = () => resolve(req.result || []);
-          req.onerror = () => reject(req.error);
-        });
-        records.forEach((rec) => {
-          if (rec && rec.filename && rec.blob) {
-            mediaBlobUrls[rec.filename] = URL.createObjectURL(rec.blob);
-          }
-        });
-      } catch (_) {}
-    }
-
-    function getLoadedRealFilesCount() {
-      return KNOWN_BRAND_FILES.filter(f => Boolean(mediaBlobUrls[f.filename])).length;
-    }
-
     function isVideoFilename(filename) {
       return /\.(mp4|webm|mov|m4v)$/i.test(filename || '');
     }
 
     function resolveMediaSrc(filename) {
       if (!filename) return '';
-      if (/^(blob:|data:|https?:\/\/)/i.test(filename)) return filename;
-      if (mediaBlobUrls[filename]) return mediaBlobUrls[filename];
-      return './' + filename;
+      const clean = String(filename).trim().replace(/^\.\//, '');
+      if (/^(blob:|data:|https?:\/\/)/i.test(clean)) return clean;
+      return './' + clean;
     }
 
-    function handleMediaLoadError(el, filename) {
-      failedRelativeFiles[filename] = true;
+    function handleMediaLoadError(el, labelText) {
       const wrapper = el.closest('[data-media-slot]');
       if (!wrapper) return;
       wrapper.innerHTML = `
-        <div class="w-full h-full min-h-[210px] bg-parchment-200/90 border border-dashed border-terracotta-500/50 flex flex-col items-center justify-center p-5 text-center select-none">
-          <div class="w-10 h-10 rounded-2xl bg-white text-terracotta-500 flex items-center justify-center shadow-sm mb-2.5">
-            <i data-lucide="${isVideoFilename(filename) ? 'film' : 'image'}" class="w-5 h-5"></i>
-          </div>
-          <p class="text-xs font-bold text-ink-900 break-all max-w-[230px]">${escapeHtml(filename)}</p>
-          <p class="text-[11px] text-stone-500 mt-1">Select your local CocoMylo files to preview</p>
-          <button type="button" onclick="event.stopPropagation(); openRealFilesPicker();"
-                  class="mt-3 px-3.5 py-1.5 rounded-full bg-ink-900 text-white text-[11px] font-semibold hover:bg-ink-800 transition-colors">
-            Attach Files
-          </button>
+        <div class="w-full h-full min-h-[210px] bg-parchment-200 border border-hairline flex flex-col items-center justify-center p-6 text-center select-none">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta-500">CocoMylo</span>
+          <p class="font-editorial text-sm font-semibold text-ink-900 mt-1.5 max-w-[220px]">${escapeHtml(labelText || 'Small-Batch Pet Nutrition')}</p>
         </div>
       `;
-      if (window.lucide) lucide.createIcons();
     }
 
     function renderMediaElement(filename, altText, extraClasses = 'w-full h-full object-cover', videoOpts = {}) {
       const src = resolveMediaSrc(filename);
       const isVid = isVideoFilename(filename);
-
-      if (failedRelativeFiles[filename] && !mediaBlobUrls[filename]) {
-        return `
-          <div data-media-slot="${escapeAttr(filename)}" class="w-full h-full min-h-[210px] bg-parchment-200/90 border border-dashed border-terracotta-500/50 flex flex-col items-center justify-center p-5 text-center">
-            <div class="w-10 h-10 rounded-2xl bg-white text-terracotta-500 flex items-center justify-center shadow-sm mb-2.5">
-              <i data-lucide="${isVid ? 'film' : 'image'}" class="w-5 h-5"></i>
-            </div>
-            <p class="text-xs font-bold text-ink-900 break-all max-w-[230px]">${escapeHtml(filename)}</p>
-            <p class="text-[11px] text-stone-500 mt-1">Select your local CocoMylo files to preview</p>
-            <button type="button" onclick="event.stopPropagation(); openRealFilesPicker();"
-                    class="mt-3 px-3.5 py-1.5 rounded-full bg-ink-900 text-white text-[11px] font-semibold hover:bg-ink-800 transition-colors">
-              Attach Files
-            </button>
-          </div>
-        `;
-      }
 
       if (isVid) {
         const autoplayAttr = videoOpts.autoplay ? 'autoplay loop muted playsinline' : 'muted playsinline preload="metadata"';
@@ -570,7 +400,7 @@
             <video src="${escapeAttr(src)}"
                    ${autoplayAttr}
                    ${controlsAttr}
-                   onerror="handleMediaLoadError(this, '${escapeAttr(filename)}')"
+                   onerror="handleMediaLoadError(this, '${escapeAttr(altText || filename)}')"
                    class="${escapeAttr(extraClasses)}"></video>
           </div>
         `;
@@ -581,7 +411,7 @@
           <img src="${escapeAttr(src)}"
                alt="${escapeAttr(altText || filename)}"
                loading="lazy"
-               onerror="handleMediaLoadError(this, '${escapeAttr(filename)}')"
+               onerror="handleMediaLoadError(this, '${escapeAttr(altText || filename)}')"
                class="${escapeAttr(extraClasses)}" />
         </div>
       `;
@@ -592,7 +422,7 @@
      * 3. STOREFRONT & CMS STATE (DEFAULT + LOCALSTORAGE PERSISTENCE)
      * -----------------------------------------------------------------------
      */
-    const CMS_STORAGE_KEY = 'cocomylo_cms_state_v5';
+    const CMS_STORAGE_KEY = 'cocomylo_cms_state_v6';
 
     const DEFAULT_CMS_STATE = {
       hero: {
@@ -838,7 +668,7 @@
     let productCategory = 'All';
     let productSearch = '';
     let orderModalQty = 1;
-    let adminTab = 'media';
+    let adminTab = 'copy';
 
     function saveCmsState() {
       try {
@@ -1039,82 +869,7 @@
 
     /**
      * -----------------------------------------------------------------------
-     * 7. LOCAL REAL MEDIA PICKER & DRAG-AND-DROP HANDLERS
-     * -----------------------------------------------------------------------
-     */
-    function openRealFilesPicker() {
-      const input = document.getElementById('real-files-picker');
-      if (input) input.click();
-    }
-
-    function openRealFolderPicker() {
-      const input = document.getElementById('real-folder-picker');
-      if (input) input.click();
-    }
-
-    async function ingestFileList(fileList) {
-      const files = Array.from(fileList || []);
-      if (!files.length) return;
-      let boundCount = 0;
-
-      for (const file of files) {
-        if (!file.type.startsWith('image/') && !file.type.startsWith('video/')) continue;
-        await saveBlobToVault(file.name, file);
-        boundCount++;
-      }
-
-      if (boundCount > 0) {
-        showToast(`Loaded ${boundCount} authentic CocoMylo media file${boundCount > 1 ? 's' : ''}!`, 'success');
-        renderCurrentPage();
-      }
-    }
-
-    function handleSelectedRealFiles(event) {
-      ingestFileList(event.target.files);
-      event.target.value = '';
-    }
-
-    // Window-wide drag & drop support
-    let dragDepth = 0;
-    window.addEventListener('dragenter', (e) => {
-      e.preventDefault();
-      dragDepth++;
-      const overlay = document.getElementById('dropzone-overlay');
-      if (overlay) {
-        overlay.classList.remove('hidden');
-        overlay.classList.add('flex');
-      }
-    });
-    window.addEventListener('dragover', (e) => {
-      e.preventDefault();
-    });
-    window.addEventListener('dragleave', (e) => {
-      e.preventDefault();
-      dragDepth = Math.max(0, dragDepth - 1);
-      if (dragDepth === 0) {
-        const overlay = document.getElementById('dropzone-overlay');
-        if (overlay) {
-          overlay.classList.add('hidden');
-          overlay.classList.remove('flex');
-        }
-      }
-    });
-    window.addEventListener('drop', (e) => {
-      e.preventDefault();
-      dragDepth = 0;
-      const overlay = document.getElementById('dropzone-overlay');
-      if (overlay) {
-        overlay.classList.add('hidden');
-        overlay.classList.remove('flex');
-      }
-      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
-        ingestFileList(e.dataTransfer.files);
-      }
-    });
-
-    /**
-     * -----------------------------------------------------------------------
-     * 8. PAGE 1: HOME VIEW
+     * 7. PAGE 1: HOME VIEW
      * -----------------------------------------------------------------------
      */
     function setHeroSlide(idx) {
@@ -1134,7 +889,6 @@
         : ['snapgram.io_2enzrp2o4k6n.mp4', 'snapgram.io_d4eiz805e4pg.jpg'];
       const activeSlide = slides[heroSlideIndex % slides.length];
       const featuredProducts = products.filter((p) => p.featured);
-      const loadedCount = getLoadedRealFilesCount();
 
       const filteredIg = instagramPosts.filter((post) => {
         if (igFilter === 'videos') return isVideoFilename(post.mediaFilename);
@@ -1173,17 +927,6 @@
                       ${escapeHtml(hero.secondaryCta)}
                     </a>
                   </div>
-
-                  ${loadedCount < 10 ? `
-                    <div class="pt-2">
-                      <div class="inline-flex flex-wrap items-center gap-3 px-4 py-2.5 rounded-2xl bg-parchment-200/80 border border-hairline text-xs text-stone-700">
-                        <span>Local pack media: <strong>${loadedCount}/10</strong> loaded</span>
-                        <button type="button" onclick="openRealFilesPicker()" class="font-bold text-terracotta-600 underline hover:text-ink-900">
-                          Select your 10 .jpg/.mp4 files
-                        </button>
-                      </div>
-                    </div>
-                  ` : ''}
                 </div>
 
                 <!-- Right Column: Real Pack Media Showcase Card with 3D Tilt -->
@@ -1207,7 +950,7 @@
                     <!-- Slide Switcher Pills -->
                     <div class="flex items-center justify-between gap-2 pt-3 px-1">
                       <span class="text-xs font-semibold text-stone-600 truncate">
-                        ${escapeHtml(activeSlide)}
+                        ${escapeHtml(KNOWN_BRAND_FILES.find(f => f.filename === activeSlide)?.label || 'Coco & Mylo Pack')}
                       </span>
                       <div class="flex items-center gap-1.5 shrink-0">
                         ${slides.map((_, idx) => `
@@ -1981,14 +1724,14 @@
 
     function verifyAndUnlockAdmin(rawInput) {
       adminAuthRecord = getAdminAuthRecord();
-      const pw = (rawInput || '').trim();
+      const pw = String(rawInput || '').trim();
       if (!pw) return false;
 
-      const inputHash = sha256Hex(pw);
-      if (inputHash === adminAuthRecord.hash) {
+      const inputDigest = computePasswordDigest(pw);
+      if (inputDigest === adminAuthRecord.digest) {
         isAdminLoggedIn = true;
         try {
-          sessionStorage.setItem(AUTH_SESSION_KEY, adminAuthRecord.hash);
+          sessionStorage.setItem(AUTH_SESSION_KEY, adminAuthRecord.digest);
         } catch (_) {}
         syncGlobalChrome();
         showToast('Signed in to CocoMylo Admin CMS', 'success');
@@ -2081,9 +1824,6 @@
               </div>
 
               <div class="flex flex-wrap items-center gap-2.5">
-                <button type="button" onclick="openRealFilesPicker()" class="px-4 py-2.5 rounded-full bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-semibold">
-                  Load Local Files
-                </button>
                 <button type="button" onclick="exportCmsJsonBackup()" class="px-4 py-2.5 rounded-full bg-white border border-hairline hover:border-ink-900 text-xs font-semibold text-ink-900">
                   Export Backup
                 </button>
@@ -2099,7 +1839,6 @@
             <!-- Admin Tabs -->
             <div class="flex flex-wrap gap-2 mb-8">
               ${[
-                { id: 'media', label: `Media Vault (${getLoadedRealFilesCount()}/10)` },
                 { id: 'copy', label: 'Hero & Story Copy' },
                 { id: 'products', label: 'Products' },
                 { id: 'instagram', label: 'Instagram Feed' },
@@ -2124,58 +1863,6 @@
     }
 
     function renderAdminTabPanel() {
-      if (adminTab === 'media') {
-        return `
-          <div class="space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-hairline">
-              <div>
-                <h2 class="font-editorial text-2xl font-bold text-ink-900">Real Pack Media Vault (IndexedDB)</h2>
-                <p class="text-xs sm:text-sm text-stone-500 mt-1">
-                  Bind your 10 authentic .jpg & .mp4 files once to store them persistently in your browser, or replace individual slots below.
-                </p>
-              </div>
-              <div class="flex flex-wrap gap-2">
-                <button type="button" onclick="openRealFilesPicker()" class="px-5 py-2.5 rounded-full bg-ink-900 text-white text-xs font-semibold">
-                  Select Multiple Files
-                </button>
-                <button type="button" onclick="openRealFolderPicker()" class="px-5 py-2.5 rounded-full bg-parchment-200 text-ink-900 text-xs font-semibold">
-                  Select Folder
-                </button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-              ${KNOWN_BRAND_FILES.map((item) => {
-                const isLoaded = Boolean(mediaBlobUrls[item.filename]);
-                return `
-                  <div class="rounded-2xl border border-hairline bg-parchment-50 overflow-hidden flex flex-col">
-                    <div class="aspect-square bg-parchment-200 relative overflow-hidden">
-                      ${renderMediaElement(item.filename, item.label, 'w-full h-full object-cover', { autoplay: false })}
-                      <span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
-                        isLoaded ? 'bg-emerald-600 text-white' : 'bg-white/90 text-stone-700'
-                      }">
-                        ${isLoaded ? 'Stored in Vault' : 'Relative ./'}
-                      </span>
-                    </div>
-                    <div class="p-3 flex-1 flex flex-col justify-between gap-2">
-                      <div>
-                        <p class="text-xs font-bold text-ink-900 break-all">${escapeHtml(item.filename)}</p>
-                        <p class="text-[11px] text-stone-500 mt-0.5">${escapeHtml(item.label)}</p>
-                      </div>
-                      <label class="cursor-pointer text-center px-3 py-1.5 rounded-full bg-white border border-hairline hover:border-ink-900 text-[11px] font-semibold text-ink-900">
-                        Replace File
-                        <input type="file" accept="image/*,video/mp4,video/webm" class="hidden"
-                               onchange="uploadSingleMediaForSlot(event, '${escapeAttr(item.filename)}')" />
-                      </label>
-                    </div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          </div>
-        `;
-      }
-
       if (adminTab === 'copy') {
         const { hero, storyPillars } = state;
         return `
@@ -2442,14 +2129,6 @@
      * 14. ADMIN CMS MUTATION HANDLERS
      * -----------------------------------------------------------------------
      */
-    async function uploadSingleMediaForSlot(event, filename) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      await saveBlobToVault(filename, file);
-      showToast(`Updated ${filename}`, 'success');
-      renderCurrentPage();
-    }
-
     function saveCopyForm(e) {
       e.preventDefault();
       const fd = new FormData(e.target);
@@ -2651,7 +2330,7 @@
       const confirmPw = fd.get('confirmPassword').toString().trim();
 
       adminAuthRecord = getAdminAuthRecord();
-      if (sha256Hex(currentPw) !== adminAuthRecord.hash) {
+      if (computePasswordDigest(currentPw) !== adminAuthRecord.digest) {
         showToast('Current password is incorrect.', 'error');
         return;
       }
@@ -2664,11 +2343,11 @@
         return;
       }
 
-      const newHash = sha256Hex(newPw);
-      adminAuthRecord = { hash: newHash, isCustom: true };
+      const newDigest = computePasswordDigest(newPw);
+      adminAuthRecord = { digest: newDigest };
       setAdminAuthRecord(adminAuthRecord);
       try {
-        sessionStorage.setItem(AUTH_SESSION_KEY, newHash);
+        sessionStorage.setItem(AUTH_SESSION_KEY, newDigest);
       } catch (_) {}
       e.target.reset();
       showToast('Admin password updated successfully!', 'success');
@@ -2704,8 +2383,7 @@
      * 15. INITIALIZATION
      * -----------------------------------------------------------------------
      */
-    (async function bootApp() {
-      await hydrateVaultFromDb();
+    (function bootApp() {
       const hashRoute = (window.location.hash || '').replace(/^#/, '').toLowerCase();
       if (['home', 'products', 'reviews', 'helpdesk', 'admin'].includes(hashRoute)) {
         currentRoute = hashRoute;
